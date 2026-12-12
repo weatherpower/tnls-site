@@ -202,3 +202,13 @@ html body[data-page=admin] #page-admin .ar-pill.live{background:rgba(46,125,50,.
 html body[data-page=admin] #page-admin .ar-main section,html body[data-page=admin] #page-admin .ar-main .dash-section>div{border-radius:0!important}
 html body[data-page=admin] #arSidebar{scrollbar-width:thin;scrollbar-color:#3a3a3a transparent}
 html[data-theme=light] body[data-page=admin] #page-admin .ar-pill.live{color:#1b5e20!important;background:rgba(46,125,50,.12)!important}
+
+/* Christmas mode (html.xmas, from the site's own xmas script) in the classic look */
+html.xmas .tc-intro .x-greet{display:block!important;position:static!important;margin:0 0 10px!important;transform:none!important}
+html.xmas body:not([data-page=admin]) .release-entry .entry-image{position:relative!important}
+html.xmas body:not([data-page=admin]) .release-entry .entry-image::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 0 3px var(--xc,var(--x-r)),inset 0 0 16px 2px var(--xc,var(--x-r))}
+html.xmas body:not([data-page=admin]) .release-entry:nth-child(4n+1) .entry-image{--xc:var(--x-b)}
+html.xmas body:not([data-page=admin]) .release-entry:nth-child(4n+2) .entry-image{--xc:var(--x-r)}
+html.xmas body:not([data-page=admin]) .release-entry:nth-child(4n+3) .entry-image{--xc:var(--x-g)}
+html.xmas body:not([data-page=admin]) .release-entry:nth-child(4n+4) .entry-image{--xc:var(--x-y)}
+html.xmas.xmas-off body:not([data-page=admin]) .release-entry .entry-image::after{box-shadow:inset 0 0 0 2px var(--xc)}

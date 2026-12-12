@@ -25,6 +25,8 @@
   function set() {
     var vintage = !!document.querySelector('link[href*="css/tnls-vintage"], link[href*="css/tnls-store"], link[href*="css/tnls-classic"]');
     var want = (!vintage && document.documentElement.getAttribute('data-theme') === 'light') ? light : dark;
+    // Snowy logo through New Year's Day (same end date as Christmas mode)
+    if (vintage && (new Date() < new Date(2027, 0, 2) || /[?&]xmas=1(&|$)/.test(location.search))) want = 'img/tnls-logo-xmas.png';
     if (img.getAttribute('src') !== want) img.setAttribute('src', want);
   }
   set();
@@ -682,6 +684,13 @@
     if (!im.dataset.orig) im.dataset.orig = im.getAttribute('src');
     var want = document.documentElement.getAttribute('data-theme') === 'light' ? im.dataset.orig : 'img/tnls-logo-dark.png';
     if (im.getAttribute('src') !== want) im.setAttribute('src', want);
+  }, 1000);
+
+  // Christmas mode (html.xmas): its greeting sits in the old hidden hero, so show it in the intro.
+  setInterval(function () {
+    if (!document.documentElement.classList.contains('xmas')) return;
+    var g = document.querySelector('.x-greet'), intro = document.querySelector('.tc-intro');
+    if (g && intro && g.parentNode !== intro) intro.insertBefore(g, intro.firstChild);
   }, 1000);
 
   var n = 0;
