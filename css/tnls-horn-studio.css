@@ -1,0 +1,52 @@
+/* TNLS Horn Studio page, in the classic site look (loads after tnls-classic.css) */
+.horn-studio{max-width:960px;margin:0 auto 60px}
+.horn-studio .hs-lead{text-align:center;color:var(--c-text);margin:0 auto 6px;max-width:720px}
+.horn-studio .hs-rights{text-align:center;color:var(--c-muted);font-size:14px;margin:0 auto 26px;max-width:720px}
+.horn-studio .hs-step{padding:22px 24px!important;margin:0 0 16px}
+.horn-studio .hs-step h3{font:500 20px/1.3 var(--c-font);margin:0 0 10px;color:var(--c-text)}
+.horn-studio .hs-off{display:none!important}
+.horn-studio .hs-help{color:var(--c-muted);font-size:14px;margin:0 0 12px}
+.horn-studio .hs-status{color:var(--c-muted);font-size:14px}
+.horn-studio .hs-status.hs-bad{color:#e0525b}
+.horn-studio .hs-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:12px}
+.horn-studio .btn{cursor:pointer;padding:8px 18px}
+.horn-studio .hs-mini{padding:2px 12px!important;font-size:13px!important;min-height:0!important;height:auto!important;line-height:1.5!important}
+.horn-studio .hs-drop{display:block;border:1.5px dashed var(--c-line);padding:30px 20px;text-align:center;cursor:pointer;margin-bottom:10px}
+.horn-studio .hs-drop.hs-hover,.horn-studio .hs-drop:hover{border-color:var(--c-text)}
+.horn-studio .hs-drop input{display:none}
+.horn-studio .hs-drop b{display:block;font-weight:500;font-size:17px;margin-bottom:4px}
+.horn-studio .hs-drop span{color:var(--c-muted);font-size:14px}
+.horn-studio .hs-wave{border:1px solid var(--c-line);background:var(--c-bg);margin-bottom:12px}
+.horn-studio .hs-wave canvas{display:block;width:100%;height:150px;touch-action:none}
+.horn-studio .hs-list{max-height:260px;overflow:auto}
+.horn-studio table{width:100%;border-collapse:collapse;font-size:14px}
+.horn-studio th{text-align:left;font-weight:500;color:var(--c-muted);border-bottom:1px solid var(--c-line);padding:6px 8px}
+.horn-studio td{padding:6px 8px;border-bottom:1px solid var(--c-line);cursor:pointer}
+.horn-studio tr.hs-sel td{background:rgba(200,48,58,.16)}
+.horn-studio tr.hs-sel td:first-child{box-shadow:inset 3px 0 0 #c8303a}
+.horn-studio tbody tr:hover td{background:rgba(127,127,127,.12)}
+.horn-studio .hs-hornbtn{min-width:180px;user-select:none;-webkit-user-select:none;touch-action:none}
+.horn-studio .hs-hornbtn.hs-down{background:#b3202a!important;border-color:#b3202a!important;color:#fff!important}
+.horn-studio .hs-facts dl{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;margin:14px 0 0;font-size:14px}
+.horn-studio .hs-facts dt{color:var(--c-muted)}
+.horn-studio .hs-facts dd{margin:0}
+.horn-studio .hs-radio{display:inline-flex;align-items:center;gap:6px;margin-right:18px;cursor:pointer}
+.horn-studio .hs-thumb{display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start}
+.horn-studio .hs-thumb canvas{width:320px;max-width:100%;height:auto;border:1px solid var(--c-line)}
+.horn-studio .hs-thumbctl{flex:1 1 260px;display:flex;flex-direction:column;gap:12px}
+.horn-studio .hs-thumbctl label{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--c-muted)}
+.horn-studio .hs-filebtn{align-self:flex-start;flex-direction:row!important;color:var(--c-text)!important}
+.horn-studio .hs-filebtn input{display:none}
+.horn-studio .hs-form{display:grid;grid-template-columns:repeat(2,1fr);gap:12px 18px;margin-bottom:10px}
+.horn-studio .hs-form label{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--c-muted)}
+.horn-studio .hs-form .hs-wide{grid-column:1/-1}
+.horn-studio .hs-form input,.horn-studio .hs-form select,.horn-studio .hs-form textarea{
+  background:var(--c-bg);color:var(--c-text);border:1px solid var(--c-line);padding:8px 10px;font-size:15px;width:100%;box-sizing:border-box}
+.horn-studio .hs-form input:focus,.horn-studio .hs-form select:focus,.horn-studio .hs-form textarea:focus{border-color:var(--c-text);outline:none}
+.horn-studio .hs-cfg summary{cursor:pointer;color:var(--c-muted);font-size:14px}
+.horn-studio .hs-cfg pre{background:var(--c-bg);border:1px solid var(--c-line);padding:12px;font-size:12.5px;overflow:auto;margin-top:8px}
+@media (max-width:640px){.horn-studio .hs-mini{padding:2px 8px!important;font-size:12px!important}.horn-studio th:first-child,.horn-studio td:first-child{display:none}.horn-studio tr.hs-sel td:nth-child(2){box-shadow:inset 3px 0 0 #c8303a}.horn-studio table{font-size:13px}.horn-studio th,.horn-studio td{padding:6px 4px}.horn-studio .hs-tones{font-size:11.5px;white-space:normal;word-spacing:-1px}.horn-studio .hs-form{grid-template-columns:1fr}.horn-studio .hs-step{padding:16px!important}}
+.horn-studio input[type=radio]{width:auto!important;min-width:0!important;height:auto!important;margin:0!important;padding:0!important;accent-color:#c8303a}
+.horn-studio .hs-radio{white-space:nowrap}
+.horn-studio input[type=range]{width:100%;accent-color:#c8303a;padding:0!important;border:0!important;background:none!important}
+.horn-studio .hs-tones{white-space:nowrap}

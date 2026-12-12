@@ -651,6 +651,12 @@
     all.setAttribute('data-page', 'freeware');
     all.textContent = 'View all releases ›';
     grid.parentNode.insertBefore(all, grid.nextSibling);
+    var hs = document.createElement('section');
+    hs.className = 'tc-tool';
+    hs.innerHTML = '<h3>TNLS Horn Studio</h3>' +
+      '<p>Make a Trainz horn from your own video or recording. Pick the horn, listen to it, add the bell, and download it ready for Content Manager.</p>' +
+      '<button type="button" class="tc-pill" data-page="horn-studio">Open Horn Studio</button>';
+    all.parentNode.insertBefore(hs, all.nextSibling);
     return true;
   }
 
