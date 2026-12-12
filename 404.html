@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#08152f">
+<title>Wrong Track — TNLS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#05070c;--panel:#0d1320;--line:rgba(148,175,255,.16);--cyan:#35d0ff;--red:#ff3f5e;--text:#eef3fc;--muted:#93a1c2;--display:'Barlow Condensed',sans-serif;--body:'Barlow',sans-serif}
+body{min-height:100vh;display:grid;place-items:center;padding:24px;font-family:var(--body);color:var(--text);background:radial-gradient(850px 500px at 20% 0%,rgba(53,208,255,.12),transparent 60%),radial-gradient(850px 500px at 90% 100%,rgba(255,63,94,.10),transparent 60%),linear-gradient(180deg,#05070c,#020407)}
+.card{width:min(720px,96vw);padding:38px;border:1px solid var(--line);border-radius:24px;background:linear-gradient(165deg,rgba(18,25,40,.95),rgba(8,11,18,.98));box-shadow:0 30px 90px rgba(0,0,0,.55);text-align:center}
+.code{font:900 clamp(70px,14vw,140px)/.8 var(--display);letter-spacing:-.04em;background:linear-gradient(180deg,#fff,#7897c9);-webkit-background-clip:text;background-clip:text;color:transparent;opacity:.95}
+.eyebrow{margin-top:26px;color:var(--cyan);font:800 13px var(--display);letter-spacing:.25em;text-transform:uppercase}
+h1{margin-top:8px;font:900 clamp(34px,6vw,56px)/1 var(--display)}
+p{max-width:540px;margin:14px auto 0;color:var(--muted);font-size:15px;line-height:1.65}
+.path{margin:20px auto 0;padding:11px 14px;border:1px solid rgba(255,255,255,.08);border-radius:11px;background:rgba(0,0,0,.2);color:#b7c4dc;font:600 12px var(--body);overflow-wrap:anywhere}
+.track{position:relative;height:70px;margin:22px 0 5px;overflow:hidden}.track:before,.track:after{content:'';position:absolute;left:5%;right:5%;height:4px;border-radius:99px;background:#68758d;transform:rotate(-4deg)}.track:before{top:27px}.track:after{top:45px}.ties{position:absolute;left:8%;right:8%;top:18px;height:44px;background:repeating-linear-gradient(94deg,transparent 0 25px,#363d49 25px 32px,transparent 32px 58px);transform:rotate(-4deg);opacity:.9}
+.actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:24px}.btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 20px;border-radius:11px;border:1px solid rgba(53,208,255,.34);background:linear-gradient(180deg,rgba(53,208,255,.16),rgba(53,208,255,.05));color:#eaf9ff;text-decoration:none;font:800 14px var(--display);letter-spacing:.07em;text-transform:uppercase}.btn.red{border-color:rgba(255,63,94,.36);background:linear-gradient(180deg,rgba(255,63,94,.2),rgba(255,63,94,.06));color:#ffe1e6}.btn.gray{border-color:var(--line);background:rgba(255,255,255,.03);color:#c5d0e5}
+@media(max-width:520px){.card{padding:30px 18px}.actions{display:grid}.btn{width:100%}}
+</style>
+</head>
+<body>
+<main class="card">
+  <div class="code">404</div>
+  <div class="track" aria-hidden="true"><div class="ties"></div></div>
+  <div class="eyebrow">Wrong Track</div>
+  <h1>This page left the rails.</h1>
+  <p>The page you tried to open is missing, moved, or no longer available. Pick a route below and we’ll get you back into TNLS.</p>
+  <div class="path" id="requestedPath"></div>
+  <div class="actions">
+    <a class="btn" href="./">Return Home</a>
+    <a class="btn red" href="./#freeware">Browse Freeware</a>
+    <a class="btn gray" href="./#run8">Browse Run 8</a>
+  </div>
+</main>
+<script>document.getElementById('requestedPath').textContent='Requested: '+location.pathname+location.search;</script>
+</body>
+</html>

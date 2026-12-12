@@ -1,0 +1,168 @@
+/* TNLS 2026 look. Loads last and sits on top of the older layers in index.html.
+   Plain and organized: sentence case, solid colors, one accent (TNLS red). */
+:root{
+  color-scheme:dark;
+  --bg-0:#0f1217;--bg-1:#14181f;--panel:#181d25;--panel-2:#202631;
+  --text:#eceef2;--muted:#a4abb8;--muted-2:#8a92a1;
+  --line:#2a313d;--line-soft:#222833;
+  --red:#d9333f;--accent:#d22f3b;--accent-ink:#fff;
+  --blue:#2f5fcc;--navy:#14306e;--navy-2:#1f47a8;
+  --cyan:#c8d2e2;--cyan-dim:#2f5fcc1f;--green:#6fc497;--amber:#e1b257;
+  --radius:8px;--radius-sm:6px;--shadow:none;--shadow-sm:none;
+  --display:'Barlow',system-ui,sans-serif;--body:'Barlow',system-ui,sans-serif;
+}
+html[data-theme=light]{
+  color-scheme:light;
+  --bg-0:#f4f5f7;--bg-1:#eceef1;--panel:#fff;--panel-2:#f1f3f6;
+  --text:#151a22;--muted:#525c6b;--muted-2:#697384;
+  --line:#d6dae1;--line-soft:#e4e7ec;
+  --red:#c42a35;--accent:#c42a35;--blue:#2350b8;
+  --cyan:#14306e;--cyan-dim:#2350b814;--green:#1f7a4b;--amber:#8a5d00;
+}
+html body{background:var(--bg-0)!important;color:var(--text);font-family:var(--body)}
+html body h1,html body h2,html body h3{letter-spacing:0!important}
+
+/* Header */
+html body header{position:sticky;top:0;z-index:900;background:var(--bg-0)!important;border-bottom:1px solid var(--line)!important;box-shadow:none!important;backdrop-filter:none}
+html body header nav{min-height:64px}
+html body .navbtn,html body .authbtn{font:500 15px var(--body)!important;color:var(--muted)!important;padding:9px 11px!important;text-transform:none!important}
+html body .navbtn:hover{color:var(--text)!important;background:transparent!important}
+html body .navbtn.active{color:var(--text)!important;box-shadow:inset 0 -2px 0 var(--accent)!important;background:transparent!important}
+html body .authbtn{color:var(--text)!important;border:1px solid var(--line)!important;border-radius:6px!important;margin-left:6px}
+html body .authbtn:hover{border-color:var(--muted)!important}
+html body .dropdown-menu{background:var(--panel)!important;border:1px solid var(--line)!important;border-radius:8px!important;box-shadow:0 12px 30px rgba(0,0,0,.3)!important;padding:6px!important}
+html body .dropdown-item{border-radius:5px!important;font:500 14.5px var(--body)!important;color:var(--text)!important;text-transform:none!important}
+html body .dropdown-item:hover{background:var(--panel-2)!important}
+/* Discord icon: no paused badge */
+html body .invite-paused-tag{display:none!important}
+
+/* Hero */
+html body section.hero{min-height:0;display:block;background:var(--bg-0)!important;border-bottom:1px solid var(--line)}
+html body section.hero::before,html body section.hero::after{display:none!important}
+html body .hero-inner{width:min(1200px,92vw)!important;margin:0 auto;padding:56px 0 60px!important;display:grid!important;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:52px;align-items:center;text-align:left}
+html body .hero-text h1{font:700 clamp(38px,4.2vw,54px)/1.08 var(--display)!important;text-transform:none!important;max-width:520px!important;margin:0 0 16px!important;color:var(--text)}
+html body .hero-copy{font:400 18px/1.6 var(--body)!important;color:var(--muted)!important;max-width:460px;margin:0 0 26px!important}
+html body .hero-actions{display:flex;flex-wrap:wrap;gap:10px}
+html body .btn{font:600 15px var(--body)!important;letter-spacing:0!important;text-transform:none!important;border-radius:6px!important;padding:12px 18px!important;box-shadow:none!important}
+html body .hero-actions .btn:first-child{background:var(--accent)!important;color:#fff!important;border:1px solid var(--accent)!important}
+html body .hero-actions .btn.red{background:transparent!important;color:var(--text)!important;border:1px solid var(--line)!important}
+html body .hero-actions .btn.red:hover{border-color:var(--muted)!important}
+html body #featuredRelease{background:var(--panel)!important;border:1px solid var(--line)!important;border-radius:8px!important;overflow:hidden}
+html body #featuredRelease .featured-image{display:block;width:100%;aspect-ratio:16/9;padding:0;border:0;background:#000;cursor:pointer}
+html body #featuredRelease .featured-image img{width:100%;height:100%;object-fit:cover;display:block}
+html body #featuredRelease .featured-caption{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:space-between;gap:16px;padding:14px 18px!important;margin:0!important;border-top:1px solid var(--line)}
+html body #featuredRelease .featured-caption span{font:600 13px var(--body)!important;letter-spacing:0!important;text-transform:none!important;color:var(--muted)!important}
+html body #featuredRelease .featured-caption h2{font:600 21px/1.2 var(--display)!important;margin:2px 0 0!important;color:var(--text);text-transform:none!important}
+
+/* Section heads and text links */
+html body .section-head{border:0!important;align-items:flex-end;margin-bottom:18px;gap:16px}
+html body .section-head h2,html body .page h2{font:700 28px/1.15 var(--display)!important;text-transform:none!important}
+html body .section-head h2::before{display:none!important}
+html body .eyebrow{font:600 13px var(--body)!important;letter-spacing:0!important;text-transform:none!important;color:var(--muted)!important}
+html body .text-link{font:500 14.5px var(--body)!important;color:var(--muted)!important}
+html body .text-link:hover{color:var(--text)!important}
+
+/* Home: browse row */
+html body #page-home .stats{display:flex!important;flex-wrap:wrap;gap:8px!important;margin:4px 0 36px!important;border:0!important;padding:0!important;background:none!important}
+html body #page-home .stats .stat{flex:0 0 auto;border:1px solid var(--line)!important;border-radius:6px!important;background:var(--panel)!important;padding:9px 16px!important;min-height:0!important;box-shadow:none!important;transform:none!important;font:500 14.5px var(--body)!important;color:var(--text)!important;cursor:pointer}
+html body #page-home .stats .stat:hover{border-color:var(--muted)!important}
+html body #page-home .stats .stat strong{display:none!important}
+html body #page-home .stats .stat span{font:inherit!important;color:inherit!important;text-transform:none!important;letter-spacing:0!important}
+html body #page-home .stats .stat[data-page=freeware]{order:-1}
+html body #page-home .stats .stat::before,html body #page-home .stats .stat::after{display:none!important}
+html body #page-home .stats::before{content:"Browse";order:-2;align-self:center;font:600 14.5px var(--body);color:var(--muted);margin-right:6px}
+
+/* Release cards */
+html body .grid:has(.release-entry),html body #recentGrid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:20px!important}
+html body .release-entry{display:flex!important;flex-direction:column;gap:0!important;padding:0!important;background:var(--panel)!important;border:1px solid var(--line)!important;border-radius:8px!important;overflow:hidden;box-shadow:none!important}
+html body .release-entry:hover{border-color:var(--muted-2)!important}
+html body .release-entry .entry-image{display:block;width:100%!important;aspect-ratio:16/9;height:auto!important;padding:0;border:0!important;border-radius:0!important;background:#000;overflow:hidden;cursor:pointer}
+html body .release-entry .entry-image img{width:100%!important;height:100%!important;object-fit:cover;display:block;border-radius:0!important}
+html body .release-entry .entry-main{padding:14px 16px 2px;flex:1;display:flex;flex-direction:column;min-width:0}
+html body .release-entry .entry-label{display:flex;gap:6px;font:500 13px var(--body)!important;letter-spacing:0!important;text-transform:none!important;color:var(--muted-2)!important;margin-bottom:4px}
+html body .release-entry .entry-title{font:600 20px/1.2 var(--display)!important;text-align:left;color:var(--text)!important;padding:0;background:none;border:0;cursor:pointer;margin-bottom:6px;text-transform:none!important}
+html body .release-entry .entry-title:hover{text-decoration:underline;text-underline-offset:3px}
+html body .release-entry .entry-description{font:400 14.5px/1.5 var(--body)!important;color:var(--muted)!important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin:0 0 12px!important}
+html body .release-entry .entry-foot{margin-top:auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding-top:10px;border-top:1px solid var(--line-soft)}
+html body .release-entry .compat-row{display:flex;flex-wrap:wrap;gap:6px}
+html body .release-entry .download-count{font:400 13.5px var(--body)!important;color:var(--muted)!important}
+html body .release-entry .download-count b{color:var(--text);font-weight:600}
+html body .release-entry .entry-actions{display:flex!important;flex-direction:row!important;justify-content:stretch!important;align-self:stretch;width:100%!important;max-width:none!important;box-sizing:border-box;gap:8px;padding:12px 16px 16px!important;margin:0!important;grid-column:auto!important}
+html body .release-entry .entry-actions .mini-btn{flex:1;width:auto!important;justify-content:center;font:600 14.5px var(--body)!important;text-transform:none!important;letter-spacing:0!important;border-radius:6px!important;padding:9px 12px!important;box-shadow:none!important}
+html body .release-entry .entry-open{background:transparent!important;color:var(--text)!important;border:1px solid var(--line)!important}
+html body .release-entry .entry-open:hover{border-color:var(--muted)!important}
+html body .release-entry .download-btn{background:var(--accent)!important;color:#fff!important;border:1px solid var(--accent)!important}
+
+/* Compatibility badges: small and plain */
+html body .compat-badge{border-radius:4px!important;background:var(--panel-2)!important;border:1px solid var(--line)!important;color:var(--text)!important;box-shadow:none!important}
+
+/* Release page */
+html body .release-breadcrumb{font:500 14px var(--body)!important;color:var(--muted)!important}
+html body .release-title{font:700 clamp(32px,3.8vw,46px)/1.1 var(--display)!important;text-transform:none!important;color:var(--text)!important}
+html body .release-document-title{padding-bottom:20px!important;margin-bottom:24px!important;border-bottom:1px solid var(--line)!important}
+html body .release-chip-row .tag,html body .release-chip-row .platform-badge{border-radius:4px!important;font:600 13px var(--body)!important;letter-spacing:0!important;text-transform:none!important}
+html body .release-art{border:1px solid var(--line)!important;border-radius:8px!important;overflow:hidden;background:#000}
+html body .release-story h2,html body .dependency-panel h2,html body .dependency-panel h3,html body .release-panel h2{font:700 22px/1.2 var(--display)!important;text-transform:none!important;color:var(--text)!important}
+html body .release-desc{font:400 16.5px/1.7 var(--body)!important;color:var(--muted)!important}
+html body .release-panel{background:var(--panel)!important;border:1px solid var(--line)!important;border-radius:8px!important;box-shadow:none!important}
+html body .release-panel .download-btn{background:var(--accent)!important;border-color:var(--accent)!important;color:#fff!important}
+html body .release-panel .btn.red{background:transparent!important;border:1px solid var(--line)!important;color:var(--text)!important}
+html body .download-notice{border-radius:6px!important;background:var(--panel-2)!important;border-color:var(--line)!important}
+html body .download-notice b{text-transform:none!important;letter-spacing:0!important}
+
+/* Panels, cards, forms */
+html body .card,html body .blog-card,html body .team-card,html body .tnls-email-card,html body .empty{background:var(--panel)!important;border:1px solid var(--line)!important;border-radius:8px!important;box-shadow:none!important}
+html body .empty{border-style:dashed!important}
+html body .blog-card{padding:22px 24px!important}
+html body .team-card{animation-duration:.25s!important;animation-delay:0s!important}
+html body .team-role{text-transform:none!important;letter-spacing:0!important;font:600 13.5px var(--body)!important;color:var(--muted)!important}
+html body label{text-transform:none!important;letter-spacing:0!important}
+html body input,html body select,html body textarea{border-radius:6px!important}
+html body input:focus,html body select:focus,html body textarea:focus{border-color:var(--blue)!important;outline:2px solid color-mix(in srgb,var(--blue) 30%,transparent)!important;outline-offset:0}
+
+/* Quicker page changes */
+html body .page.active{animation:tnls26In .15s ease-out both!important}
+@keyframes tnls26In{from{opacity:.7}to{opacity:1}}
+html body .reveal-ready,html body .reveal-in{opacity:1!important;transform:none!important;animation:none!important}
+
+/* Footer */
+html body footer{background:var(--bg-1)!important;border-top:1px solid var(--line)!important;margin-top:64px}
+html body .footer-column h3{font:600 15px var(--body)!important;letter-spacing:0!important;text-transform:none!important;color:var(--text)!important}
+html body .footer-links a,html body .footer-links button{color:var(--muted)!important}
+html body .footer-links a:hover,html body .footer-links button:hover{color:var(--text)!important}
+
+/* Floating buttons */
+html body #tnlsEmailBell,html body .theme-toggle,html body #scrollTopBtn{background:var(--panel)!important;border:1px solid var(--line)!important;color:var(--text)!important;box-shadow:none!important}
+
+/* ---------- Admin: easier to read and use ---------- */
+/* Show the word on every row action, not just an icon */
+html body .ar-act{width:auto!important;padding:0 10px!important;gap:6px!important;font:500 13.5px var(--body)!important}
+html body .ar-act span{display:inline!important;position:static!important;width:auto!important;height:auto!important;clip:auto!important;overflow:visible!important;margin:0!important;white-space:nowrap}
+html body .ar-c-act{display:flex!important;flex-direction:row!important;flex-wrap:wrap;gap:6px;justify-content:flex-end;align-items:center}
+html body .ar-c-act .ar-act{width:auto!important;flex:0 0 auto!important;height:32px!important}
+html body .ar-act.danger{color:var(--red)!important}
+/* Sidebar hints under each item */
+html body .dash-tab .tnls-hint{display:block;font:400 12px/1.3 var(--body);color:var(--muted-2);margin-top:1px}
+html body .dash-tab.tnls-has-hint{height:auto!important;min-height:50px!important;padding-top:6px!important;padding-bottom:6px!important;align-items:center!important}
+html body .dash-tab .tnls-tab-text{display:flex;flex-direction:column;align-items:flex-start;line-height:1.25}
+/* Admin headings plain */
+html body #page-admin h2,html body #page-admin h3{text-transform:none!important;letter-spacing:0!important}
+html body .photo-maker-section-title,html body .dash-group{text-transform:none!important;letter-spacing:0!important}
+/* Thumbnail maker: our cards sit in the page's own style grid */
+html body .tnls-style img{display:block;width:100%;aspect-ratio:16/9;height:auto;background:#0b0e13;border-radius:4px}
+html body .tnls-style-head{font:600 15px var(--body);color:var(--text);margin:18px 0 10px}
+
+@media (max-width:1100px){
+  html body .grid:has(.release-entry),html body #recentGrid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+@media (max-width:860px){
+  html body .hero-inner{grid-template-columns:1fr!important;gap:28px;padding:36px 0 40px!important}
+}
+@media (max-width:640px){
+  html body .grid:has(.release-entry),html body #recentGrid{grid-template-columns:1fr!important}
+  html body .hero-text h1{font-size:34px!important}
+  html body .section-head h2,html body .page h2{font-size:24px!important}
+  html body #featuredRelease .featured-caption{flex-wrap:wrap}
+  html body #page-home .stats{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px!important;scrollbar-width:none}
+  html body .ar-c-act{min-width:0}
+}
