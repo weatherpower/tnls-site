@@ -68,9 +68,6 @@ html body #page-home.page{padding-top:0!important;padding-bottom:0!important}
 .tc-intro p{font:16px/1.7 var(--c-font)!important;color:var(--c-muted)!important;margin:0 0 26px!important}
 .tc-pill{font:500 16px var(--c-font);letter-spacing:.5px;color:var(--c-text);background:none;border:2px solid var(--c-text);border-radius:999px;padding:12px 30px;cursor:pointer}
 .tc-pill:hover{background:var(--c-text);color:var(--c-bg)}
-.tc-tool{max-width:760px;margin:46px auto 10px;padding:34px 24px 0;text-align:center;border-top:1px solid var(--c-line)}
-.tc-tool h3{font:600 26px/1.2 var(--c-font)!important;color:var(--c-text)!important;margin:0 0 10px!important;text-transform:none!important}
-.tc-tool p{font:16px/1.7 var(--c-font)!important;color:var(--c-muted)!important;margin:0 0 22px!important}
 .tnls-side{display:none!important}
 .tnls-home{display:block!important}
 html body #page-home .wrap{max-width:1180px!important}
@@ -121,7 +118,11 @@ html body:not([data-page=admin]) .tnls-foot-tools button:hover{color:var(--c-tex
   html body:not([data-page=admin]) .nav-links .navbtn,html body:not([data-page=admin]) .nav-links .authbtn{font-size:15px!important;padding:10px 9px!important}
   html body #recentGrid,html body main .grid:has(.release-entry){grid-template-columns:repeat(3,minmax(0,1fr))!important}
 }
-@media (max-width:1080px){
+@media (min-width:1221px) and (max-width:1320px){
+  html body:not([data-page=admin]) .nav-links .navbtn,html body:not([data-page=admin]) .nav-links .authbtn,html body:not([data-page=admin]) .nav-links>a{padding:10px 6px!important}
+  .tnls-nav-gap{flex:1 0 180px}
+}
+@media (max-width:1220px){
   html body:not([data-page=admin]) header nav.wrap{display:grid!important;grid-template-columns:auto 1fr auto!important;align-items:center!important;min-height:0!important;padding:14px 16px!important}
   html body:not([data-page=admin]) header .brand{position:static!important;transform:none;grid-column:2;justify-self:center}
   html body:not([data-page=admin]) header .brand img{height:62px!important}

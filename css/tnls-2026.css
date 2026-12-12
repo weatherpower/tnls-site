@@ -196,7 +196,7 @@ html body .filters .filter:hover{border-color:var(--navy-ink)!important}
 html body .filters .filter.active{background:var(--navy-ink)!important;border-color:var(--navy-ink)!important;color:#fff!important}
 
 /* Menu button instead of the full menu until there is room for every link */
-@media (max-width:1080px){
+@media (max-width:1220px){
   html body header nav.wrap{display:grid!important;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px 10px;padding:8px 0;min-height:60px;flex-wrap:nowrap}
   html body header .brand{grid-column:1;min-width:0}
   html body header .brand img{height:32px!important}

@@ -602,7 +602,7 @@
   function navGap() {
     var links = document.querySelector('header .nav-links');
     if (!links || links.querySelector('.tnls-nav-gap')) return !!links;
-    var after = Array.prototype.find.call(links.children, function (c) { return /^run 8/i.test(c.textContent.trim()); }) || links.children[3];
+    var after = links.querySelector(':scope > .navbtn[data-page="horn-studio"]') || Array.prototype.find.call(links.children, function (c) { return /^run 8/i.test(c.textContent.trim()); }) || links.children[3];
     var gap = document.createElement('span');
     gap.className = 'tnls-nav-gap';
     gap.setAttribute('aria-hidden', 'true');
@@ -651,12 +651,6 @@
     all.setAttribute('data-page', 'freeware');
     all.textContent = 'View all releases ›';
     grid.parentNode.insertBefore(all, grid.nextSibling);
-    var hs = document.createElement('section');
-    hs.className = 'tc-tool';
-    hs.innerHTML = '<h3>TNLS Horn Studio</h3>' +
-      '<p>Make a Trainz horn from your own video or recording. Pick the horn, listen to it, add the bell, and download it ready for Content Manager.</p>' +
-      '<button type="button" class="tc-pill" data-page="horn-studio">Open Horn Studio</button>';
-    all.parentNode.insertBefore(hs, all.nextSibling);
     return true;
   }
 
