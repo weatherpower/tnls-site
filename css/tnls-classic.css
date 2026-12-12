@@ -1,0 +1,144 @@
+/* TNLS classic Trainz-site look: loads after tnls-2026.css.
+   Full-screen in-game screenshot on the home page with the menu over it
+   (links left and right, logo in the middle), then a plain dark page:
+   short intro, release row, centered footer links. Admin keeps tnls-2026. */
+
+:root{
+  --c-bg:#161616;
+  --c-bg-2:#1e1e1e;
+  --c-text:#f2f2f2;
+  --c-muted:#b5b5b5;
+  --c-line:#2e2e2e;
+  --c-font:Jost,"Century Gothic","Segoe UI",Arial,sans-serif;
+}
+html[data-theme=light]{
+  --c-bg:#f5f5f3;
+  --c-bg-2:#fff;
+  --c-text:#1d1d1d;
+  --c-muted:#5d5d5d;
+  --c-line:#dedede;
+}
+
+html body:not([data-page=admin]){background:var(--c-bg)!important;color:var(--c-text)!important;font:16px/1.6 var(--c-font)!important}
+html body:not([data-page=admin]) *{letter-spacing:normal}
+html body section.hero{display:none!important}
+
+/* ---------- header ---------- */
+html body:not([data-page=admin]) header{
+  position:relative!important;top:auto!important;z-index:50!important;
+  background:#161616!important;border:0!important;box-shadow:none!important;padding:0!important
+}
+html body:not([data-page=admin]) header nav.wrap{
+  position:relative;display:flex!important;align-items:flex-start!important;justify-content:center!important;
+  max-width:none!important;width:100%!important;margin:0!important;padding:22px 36px 0!important;min-height:124px!important
+}
+html body:not([data-page=admin]) header .brand{
+  position:absolute!important;left:50%;top:18px;transform:translateX(-50%);
+  width:auto!important;margin:0!important;padding:0!important;box-shadow:none!important;z-index:2
+}
+html body:not([data-page=admin]) header .brand img{height:80px!important;filter:drop-shadow(0 2px 6px rgba(0,0,0,.6))}
+html body:not([data-page=admin]) .nav-links{
+  flex:1 1 auto!important;width:100%!important;display:flex!important;align-items:center!important;justify-content:flex-start!important;
+  gap:0 2px!important;margin:0!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important
+}
+.tnls-nav-gap{flex:1 0 260px}
+.tnls-nav-left,.tnls-nav-right{display:flex;align-items:center;gap:2px}
+html body:not([data-page=admin]) .nav-links .navbtn,
+html body:not([data-page=admin]) .nav-links .authbtn,
+html body:not([data-page=admin]) .nav-links>a{
+  font:500 15px/1 var(--c-font)!important;letter-spacing:.5px!important;text-transform:none!important;
+  color:#fff!important;background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;
+  padding:10px 9px!important;margin:0!important;min-height:0!important;height:auto!important;text-shadow:0 1px 4px rgba(0,0,0,.7)
+}
+html body:not([data-page=admin]) .nav-links .navbtn::after{display:none!important}
+html body:not([data-page=admin]) .nav-links .navbtn:hover,html body:not([data-page=admin]) .nav-links .authbtn:hover{opacity:.75}
+html body:not([data-page=admin]) .nav-links .navbtn.active::before{content:"\2013\00a0"}
+html body:not([data-page=admin]) .nav-links .discord-link svg{width:19px;height:19px}
+html body:not([data-page=admin]) .dropdown-menu{background:var(--c-bg-2)!important;border:1px solid var(--c-line)!important;border-radius:0!important;box-shadow:0 8px 24px rgba(0,0,0,.35)!important;padding:6px 0!important}
+html body:not([data-page=admin]) .dropdown-item{font:15px var(--c-font)!important;color:var(--c-text)!important;background:none!important;border-radius:0!important;padding:8px 18px!important;text-transform:none!important;text-shadow:none!important}
+html body:not([data-page=admin]) .dropdown-item:hover{opacity:.7}
+
+/* ---------- home: photo, intro, releases ---------- */
+html body #page-home.page{padding-top:0!important;padding-bottom:0!important}
+.tc-hero{position:relative;width:100%;aspect-ratio:1920/488;max-height:560px;min-height:220px;overflow:hidden;background:#cfcfcf}
+.tc-hero div{position:absolute;inset:0;background:center/cover no-repeat;opacity:0;transition:opacity 1.2s ease}
+.tc-hero div.on{opacity:1}
+.tc-intro{max-width:760px;margin:0 auto;padding:64px 24px 30px;text-align:center}
+.tc-intro h2{font:600 34px/1.2 var(--c-font)!important;color:var(--c-text)!important;margin:0 0 14px!important;text-transform:none!important}
+.tc-intro p{font:16px/1.7 var(--c-font)!important;color:var(--c-muted)!important;margin:0 0 26px!important}
+.tc-pill{font:500 16px var(--c-font);letter-spacing:.5px;color:var(--c-text);background:none;border:2px solid var(--c-text);border-radius:999px;padding:12px 30px;cursor:pointer}
+.tc-pill:hover{background:var(--c-text);color:var(--c-bg)}
+.tnls-side{display:none!important}
+.tnls-home{display:block!important}
+html body #page-home .wrap{max-width:1180px!important}
+html body:not([data-page=admin]) main .section-head{border:0!important;justify-content:center!important;text-align:center;margin:40px 0 26px!important;padding:0!important}
+html body:not([data-page=admin]) main .section-head::after{display:none}
+html body:not([data-page=admin]) main h1,html body:not([data-page=admin]) main h2,html body:not([data-page=admin]) main h3{font-family:var(--c-font)!important;text-transform:none!important;font-style:normal!important;color:var(--c-text)!important}
+html body:not([data-page=admin]) main h2{font-size:28px!important;font-weight:600!important}
+.tnls-home-main .section-head .text-link{display:none!important}
+.tc-all{display:block;margin:30px auto 70px;background:none;border:0;color:var(--c-text);font:500 15px var(--c-font);cursor:pointer}
+.tc-all:hover{opacity:.7}
+
+/* release tiles: picture, name, price line */
+html body #recentGrid,html body main .grid:has(.release-entry){display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:34px 20px!important;padding:0!important;border:0!important;background:none!important}
+html body #recentGrid .release-entry,html body main .grid .release-entry{display:flex!important;flex-direction:column!important;align-items:stretch!important;text-align:left!important;gap:0!important;padding:0!important;background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;transform:none!important}
+html body .release-entry .entry-image{grid-row:auto!important;display:block!important;width:100%!important;padding:0!important;border:0!important;border-radius:0!important;background:#000!important}
+html body .release-entry .entry-image img{display:block;width:100%!important;aspect-ratio:4/3;object-fit:cover;border-radius:0!important}
+html body .release-entry .entry-main{display:flex!important;flex-direction:column!important;width:100%!important;padding:12px 0 0!important}
+html body .release-entry .entry-label,html body .release-entry .entry-description,html body .release-entry .entry-foot,html body .release-entry .entry-actions{display:none!important}
+html body .release-entry .entry-title{display:block!important;width:100%!important;text-align:left!important;padding:0!important;font:500 16px/1.35 var(--c-font)!important;color:var(--c-text)!important;text-decoration:none!important;text-transform:none!important;margin:0!important}
+html body .release-entry .entry-title:hover{text-decoration:underline!important}
+html body .release-entry .entry-main::after{content:"Free";font:500 14px var(--c-font);color:var(--c-muted);margin-top:6px}
+
+/* ---------- other pages ---------- */
+html body:not([data-page=admin]) main .btn,html body:not([data-page=admin]) main .filters .filter{border-radius:999px!important;font:500 14px var(--c-font)!important;text-transform:none!important;background:none!important;border:1.5px solid var(--c-text)!important;color:var(--c-text)!important;box-shadow:none!important}
+html body:not([data-page=admin]) main .filters .filter.active,html body:not([data-page=admin]) main .btn.primary,html body:not([data-page=admin]) main .download-btn{background:var(--c-text)!important;color:var(--c-bg)!important}
+html body:not([data-page=admin]) main .panel,html body:not([data-page=admin]) main .card:not(.release-entry),html body:not([data-page=admin]) main .blog-card,html body .release-panel{border-radius:0!important;background:var(--c-bg-2)!important;border:1px solid var(--c-line)!important;box-shadow:none!important}
+html body .release-panel::before,html body .release-panel::after{display:none!important}
+html body:not([data-page=admin]) main input,html body:not([data-page=admin]) main select,html body:not([data-page=admin]) main textarea{border-radius:0!important;font-family:var(--c-font)!important}
+html body:not([data-page=admin]) main p,html body:not([data-page=admin]) main li,html body:not([data-page=admin]) main span,html body:not([data-page=admin]) main b,html body:not([data-page=admin]) main button{font-family:var(--c-font)!important}
+html body:not([data-page=admin]) main .eyebrow{display:none!important}
+
+/* ---------- footer ---------- */
+html body:not([data-page=admin]) footer{background:var(--c-bg)!important;border:0!important;border-top:1px solid var(--c-line)!important;margin-top:0!important}
+html body:not([data-page=admin]) footer .footer-grid{display:none!important}
+html body:not([data-page=admin]) footer *{font-family:var(--c-font)!important}
+.tc-foot-links{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 22px;padding:46px 20px 14px}
+.tc-foot-links button,.tc-foot-links a{background:none;border:0;padding:0;color:var(--c-text)!important;font:500 15px var(--c-font);cursor:pointer;text-decoration:none}
+.tc-foot-links button:hover,.tc-foot-links a:hover{opacity:.7}
+.tc-foot-name{text-align:center;font:600 15px var(--c-font);color:var(--c-text);padding:12px 0 28px}
+html body:not([data-page=admin]) footer .footer-bottom{border:0!important;display:flex!important;justify-content:space-between!important;align-items:center;font-size:13px!important;padding:0 28px 26px!important}
+html body:not([data-page=admin]) footer .footer-bottom span{color:var(--c-muted)!important;font-size:13px!important}
+html body:not([data-page=admin]) .tnls-foot-tools button{color:var(--c-muted)!important;font:13px var(--c-font)!important;text-decoration:none!important}
+html body:not([data-page=admin]) .tnls-foot-tools button:hover{color:var(--c-text)!important}
+
+/* ---------- smaller screens ---------- */
+@media (max-width:1180px){
+  .tnls-nav-gap{flex:1 0 200px}
+  html body:not([data-page=admin]) .nav-links .navbtn,html body:not([data-page=admin]) .nav-links .authbtn{font-size:15px!important;padding:10px 9px!important}
+  html body #recentGrid,html body main .grid:has(.release-entry){grid-template-columns:repeat(3,minmax(0,1fr))!important}
+}
+@media (max-width:1080px){
+  html body:not([data-page=admin]) header nav.wrap{display:grid!important;grid-template-columns:auto 1fr auto!important;align-items:center!important;min-height:0!important;padding:14px 16px!important}
+  html body:not([data-page=admin]) header .brand{position:static!important;transform:none;grid-column:2;justify-self:center}
+  html body:not([data-page=admin]) header .brand img{height:62px!important}
+  html body:not([data-page=admin]) .mobile-menu-toggle{grid-column:1;grid-row:1;background:none!important;border:0!important}
+  html body:not([data-page=admin]) .mobile-menu-toggle span{background:#fff!important}
+  .tnls-nav-gap{display:none}
+  html body:not([data-page=admin]) .nav-links{grid-column:1/-1;display:none!important;flex-direction:column!important;align-items:stretch!important;background:rgba(18,18,18,.97)!important;margin-top:12px!important;padding:8px 0!important}
+  html body:not([data-page=admin]) .nav-links.mobile-open{display:flex!important}
+  html body:not([data-page=admin]) .nav-links .navbtn,html body:not([data-page=admin]) .nav-links .authbtn{text-align:left!important;justify-content:flex-start!important;padding:12px 18px!important;color:#fff!important}
+  html body #recentGrid,html body main .grid:has(.release-entry){grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+@media (max-width:560px){
+  html body #recentGrid,html body main .grid:has(.release-entry){grid-template-columns:1fr!important}
+  .tc-intro h2{font-size:27px!important}
+  html body:not([data-page=admin]) footer .footer-bottom{flex-direction:column;gap:8px}
+}
+
+/* tiles: title and "Free" only, like a shop grid */
+html body main .release-entry .entry-actions,html body #recentGrid .release-entry .entry-actions,html body main .grid .release-entry .entry-actions{display:none!important}
+html body .release-entry .entry-image img{aspect-ratio:16/9!important}
+html body #page-home #recentGrid{grid-template-columns:repeat(auto-fill,minmax(250px,1fr))!important}
+
+.tc-intro .tc-wip{display:block;width:fit-content;margin:30px auto 0!important;padding:8px 14px;border:1px solid var(--c-line);font-size:13px!important;line-height:1.5!important;color:var(--c-muted)!important}

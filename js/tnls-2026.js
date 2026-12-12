@@ -23,7 +23,7 @@
   if (!img) return;
   var light = img.dataset.lightSrc || img.src, dark = 'img/tnls-logo-dark.png';
   function set() {
-    var vintage = !!document.querySelector('link[href*="css/tnls-vintage"]');
+    var vintage = !!document.querySelector('link[href*="css/tnls-vintage"], link[href*="css/tnls-store"], link[href*="css/tnls-classic"]');
     var want = (!vintage && document.documentElement.getAttribute('data-theme') === 'light') ? light : dark;
     if (img.getAttribute('src') !== want) img.setAttribute('src', want);
   }
@@ -533,5 +533,151 @@
     var a = buildHome(), b = buildFooter();
     fillNews();
     if (++n < 40 && !(a && b && n > 15)) setTimeout(go, n < 10 ? 300 : 1500);
+  })();
+})();
+
+// Shop look extras (only when css/tnls-store.css is loaded): header search box
+// and the newest release picture behind the header.
+(function () {
+  if (!document.querySelector('link[href*="css/tnls-store"]')) return;
+  var ICON = {
+    search: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>',
+    free: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0-5-5m5 5 5-5"/><path d="M4 17v3h16v-3"/></svg>',
+    train: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="3" width="14" height="13" rx="2"/><path d="M5 10h14M9 20l-2 2M15 20l2 2M8 16v2M16 16v2"/><circle cx="9" cy="13" r=".8" fill="currentColor"/><circle cx="15" cy="13" r=".8" fill="currentColor"/></svg>',
+    chat: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v11H9l-5 4z"/></svg>'
+  };
+  function esc(t) { return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+
+  function search() {
+    var nav = document.querySelector('header nav.wrap');
+    if (!nav || nav.querySelector('.tnls-hsearch')) return !!nav;
+    var f = document.createElement('form');
+    f.className = 'tnls-hsearch';
+    f.setAttribute('role', 'search');
+    f.innerHTML = '<input type="search" placeholder="Search releases" aria-label="Search releases"><button type="submit" aria-label="Search">' + ICON.search + '</button>';
+    var brand = nav.querySelector('.brand');
+    if (brand && brand.nextSibling) nav.insertBefore(f, brand.nextSibling); else nav.appendChild(f);
+    f.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var q = f.querySelector('input').value.trim();
+      var go = document.querySelector('.navbtn[data-page=freeware], [data-page=freeware]');
+      if (go) go.click();
+      setTimeout(function () {
+        var box = document.getElementById('catalogSearch');
+        if (box) { box.value = q; box.dispatchEvent(new Event('input', { bubbles: true })); }
+      }, 400);
+    });
+    return true;
+  }
+
+  // Header picture: the newest release's image behind the logo.
+  function banner() {
+    var head = document.querySelector('header');
+    var img = document.querySelector('#recentGrid .release-entry .entry-image img');
+    if (!head || !img || !img.getAttribute('src')) return false;
+    var src = img.getAttribute('src');
+    if (head.dataset.tnlsImg !== src) {
+      head.dataset.tnlsImg = src;
+      head.style.setProperty('--tnls-head-img', 'url("' + src.replace(/"/g, '%22') + '")');
+    }
+    return true;
+  }
+
+  var n = 0;
+  (function go() {
+    var a = search(), b = banner();
+    if (++n < 60 && !(a && b)) setTimeout(go, n < 10 ? 300 : 1500);
+  })();
+})();
+
+
+// Classic Trainz-site look (only when css/tnls-classic.css is loaded): screenshot across
+// the top of the home page, menu split around the logo, short intro, centered footer links.
+(function () {
+  if (!document.querySelector('link[href*="css/tnls-classic"]')) return;
+  var HERO = ['img/hero-stop.jpg', 'img/hero-towers.jpg', 'img/hero-cantilever.jpg', 'img/hero-signals.jpg'];
+
+  function navGap() {
+    var links = document.querySelector('header .nav-links');
+    if (!links || links.querySelector('.tnls-nav-gap')) return !!links;
+    var after = Array.prototype.find.call(links.children, function (c) { return /^run 8/i.test(c.textContent.trim()); }) || links.children[3];
+    var gap = document.createElement('span');
+    gap.className = 'tnls-nav-gap';
+    gap.setAttribute('aria-hidden', 'true');
+    if (after && after.nextSibling) links.insertBefore(gap, after.nextSibling); else links.appendChild(gap);
+    return true;
+  }
+
+  function home() {
+    var page = document.getElementById('page-home');
+    var grid = document.getElementById('recentGrid');
+    if (!page || !grid) return false;
+    if (page.querySelector('.tc-hero')) return true;
+    var hero = document.createElement('section');
+    hero.className = 'tc-hero';
+    hero.setAttribute('role', 'img');
+    hero.setAttribute('aria-label', 'TNLS stop signs, water towers, cantilevers and signals');
+    HERO.forEach(function (src, i) {
+      var d = document.createElement('div');
+      d.style.backgroundImage = 'url("' + src + '")';
+      if (i === 0) d.className = 'on';
+      hero.appendChild(d);
+    });
+    var at = 0;
+    setInterval(function () {
+      if (document.hidden) return;
+      var s = hero.children;
+      s[at].className = '';
+      at = (at + 1) % s.length;
+      s[at].className = 'on';
+    }, 6000);
+    var intro = document.createElement('section');
+    intro.className = 'tc-intro';
+    intro.innerHTML = '<h2>Texas Northeastern Locomotive Shops</h2>' +
+      '<p>Signs, signals, scenery, horns and locomotives for Trainz and Run 8.</p>' +
+      '<button type="button" class="tc-pill">See the latest releases</button>' +
+      '<p class="tc-wip">This layout is a work in progress. If something looks off, let us know on Discord.</p>';
+    page.insertBefore(intro, page.firstChild);
+    page.insertBefore(hero, intro);
+    intro.querySelector('.tc-pill').addEventListener('click', function () {
+      var t = document.querySelector('#page-home .section-head') || grid;
+      t.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+    var all = document.createElement('button');
+    all.type = 'button';
+    all.className = 'tc-all';
+    all.setAttribute('data-page', 'freeware');
+    all.textContent = 'View all releases ›';
+    grid.parentNode.insertBefore(all, grid.nextSibling);
+    return true;
+  }
+
+  function footer() {
+    var f = document.querySelector('footer .site-footer') || document.querySelector('footer');
+    var bottom = f && f.querySelector('.footer-bottom');
+    if (!bottom) return false;
+    if (f.querySelector('.tc-foot-links')) return true;
+    var row = document.createElement('nav');
+    row.className = 'tc-foot-links';
+    row.setAttribute('aria-label', 'Site links');
+    var seen = {};
+    f.querySelectorAll('.footer-grid .footer-link').forEach(function (a) {
+      var t = a.textContent.trim();
+      if (!t || seen[t.toLowerCase()] || /@/.test(t)) return;
+      seen[t.toLowerCase()] = 1;
+      row.appendChild(a.cloneNode(true));
+    });
+    var name = document.createElement('div');
+    name.className = 'tc-foot-name';
+    name.textContent = 'Texas Northeastern Locomotive Shops';
+    f.insertBefore(row, bottom);
+    f.insertBefore(name, bottom);
+    return true;
+  }
+
+  var n = 0;
+  (function go() {
+    var a = navGap(), b = home(), c = footer();
+    if (++n < 60 && !(a && b && c)) setTimeout(go, n < 10 ? 300 : 1500);
   })();
 })();
