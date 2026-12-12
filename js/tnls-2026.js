@@ -1,5 +1,6 @@
 // Header logo: white-and-red version in dark mode, original navy-and-red in light mode.
 (function () {
+  if (!document.querySelector('link[href*="css/tnls-"]')) return;
   var img = document.querySelector('header .brand img');
   if (!img) return;
   var light = img.dataset.lightSrc || img.src, dark = 'img/tnls-logo-dark.png';
@@ -416,6 +417,7 @@
 // Home page: release list with a plain sidebar (about, browse, news, community).
 // The floating round buttons become ordinary links in the footer.
 (function () {
+  if (!document.querySelector('link[href*="css/tnls-"]')) return;
   var NEWS_MAX = 4;
   function el(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
   function esc(t) { return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
