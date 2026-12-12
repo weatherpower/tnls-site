@@ -412,3 +412,105 @@
   }
   tick();
 })();
+
+// Home page: release list with a plain sidebar (about, browse, news, community).
+// The floating round buttons become ordinary links in the footer.
+(function () {
+  var NEWS_MAX = 4;
+  function el(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
+  function esc(t) { return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+
+  function fillNews() {
+    var box = document.getElementById('tnlsNews');
+    if (!box) return;
+    var cards = document.querySelectorAll('#blogList .blog-card');
+    var rows = [];
+    for (var i = 0; i < cards.length && rows.length < NEWS_MAX; i++) {
+      var d = cards[i].querySelector('.blog-date'), t = cards[i].querySelector('h3');
+      if (t) rows.push('<li><button type="button" data-page="blog">' + esc(t.textContent.trim()) + '</button><span>' + esc(d ? d.textContent.trim() : '') + '</span></li>');
+    }
+    var html = rows.length ? rows.join('') : '<li class="tnls-none">No posts yet.</li>';
+    if (box.innerHTML !== html) box.innerHTML = html;
+  }
+
+  function buildHome() {
+    var page = document.getElementById('page-home');
+    var grid = document.getElementById('recentGrid');
+    if (!page || !grid || page.dataset.tnlsHome) return !!(page && page.dataset.tnlsHome);
+    var wrap = page.querySelector('.wrap');
+    var head = grid.previousElementSibling && grid.previousElementSibling.classList.contains('section-head') ? grid.previousElementSibling : null;
+    page.dataset.tnlsHome = '1';
+
+    var main = el('div', 'tnls-home-main');
+    if (head) {
+      var h2 = head.querySelector('h2'); if (h2) h2.textContent = 'New releases';
+      head.querySelectorAll('.text-link').forEach(function (b) { if (/most downloaded/i.test(b.textContent)) b.remove(); else b.textContent = 'All releases'; });
+      main.appendChild(head);
+    }
+    main.appendChild(grid);
+    var empty = document.getElementById('recentEmpty'); if (empty) main.appendChild(empty);
+
+    var discord = document.querySelector('footer .footer-discord');
+    var side = el('aside', 'tnls-side');
+    side.innerHTML =
+      '<section><h3>About TNLS</h3><p>Texas Northeastern Locomotive Shops makes locomotives, rolling stock, scenery, horns and routes for Trainz and Run 8. Freeware stays free.</p><button type="button" class="tnls-more" data-page="about">More about TNLS</button></section>' +
+      '<section><h3>Browse</h3><ul class="tnls-links">' +
+        '<li><button type="button" data-page="freeware">All Trainz freeware</button></li>' +
+        '<li><button type="button" data-page="locomotives">Locomotives</button></li>' +
+        '<li><button type="button" data-page="rolling-stock">Rolling stock</button></li>' +
+        '<li><button type="button" data-page="routes">Routes</button></li>' +
+        '<li><button type="button" data-page="scenery">Scenery</button></li>' +
+        '<li><button type="button" data-page="horns">Horns</button></li>' +
+        '<li><button type="button" data-page="run8">Run 8</button></li>' +
+        '<li><button type="button" data-page="payware">Payware</button></li>' +
+        '<li><button type="button" data-page="route-map">Route explorer</button></li>' +
+      '</ul></section>' +
+      '<section><h3>News</h3><ul class="tnls-news" id="tnlsNews"></ul><button type="button" class="tnls-more" data-page="blog">All posts</button></section>' +
+      '<section><h3>Community</h3><ul class="tnls-links">' +
+        (discord ? '<li><a href="' + esc(discord.getAttribute('href')) + '" target="_blank" rel="noopener">Discord server</a></li>' : '') +
+        '<li><button type="button" data-page="gallery">Screenshot gallery</button></li>' +
+        '<li><button type="button" data-page="team">The team</button></li>' +
+        '<li><button type="button" data-page="join">Join the team</button></li>' +
+        '<li><button type="button" class="tnls-email-open">Email me about new releases</button></li>' +
+      '</ul></section>';
+
+    var layout = el('div', 'tnls-home');
+    layout.appendChild(main);
+    layout.appendChild(side);
+    wrap.appendChild(layout);
+    page.classList.add('tnls-home-ready');
+    var bl = document.getElementById('blogList');
+    if (bl) new MutationObserver(fillNews).observe(bl, { childList: true });
+    fillNews();
+    return true;
+  }
+
+  function buildFooter() {
+    var bottom = document.querySelector('footer .footer-bottom');
+    if (!bottom || bottom.querySelector('.tnls-foot-tools')) return !!bottom;
+    var tools = el('span', 'tnls-foot-tools');
+    tools.innerHTML = '<button type="button" class="tnls-theme-link"></button><button type="button" class="tnls-email-open">Email updates</button><button type="button" class="tnls-top-link">Back to top</button>';
+    bottom.appendChild(tools);
+    var label = function () {
+      var light = document.documentElement.getAttribute('data-theme') === 'light';
+      var b = tools.querySelector('.tnls-theme-link'), t = light ? 'Dark mode' : 'Light mode';
+      if (b.textContent !== t) b.textContent = t;
+    };
+    label();
+    new MutationObserver(label).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+    return true;
+  }
+
+  document.addEventListener('click', function (e) {
+    if (e.target.closest('.tnls-theme-link')) { var t = document.getElementById('themeToggle'); if (t) t.click(); }
+    else if (e.target.closest('.tnls-top-link')) { window.scrollTo({ top: 0, behavior: 'smooth' }); }
+    else if (e.target.closest('.tnls-email-open')) { var b = document.getElementById('tnlsEmailBell'); if (b) { e.stopPropagation(); b.click(); } }
+  });
+
+  var n = 0;
+  (function go() {
+    var a = buildHome(), b = buildFooter();
+    fillNews();
+    if (++n < 40 && !(a && b && n > 15)) setTimeout(go, n < 10 ? 300 : 1500);
+  })();
+})();
