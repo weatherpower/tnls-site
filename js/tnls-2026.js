@@ -1,3 +1,21 @@
+// Admin fixes that must work with any site look: sidebar notes under each tab name,
+// and visible labels on the Manage list buttons.
+(function () {
+  if (document.getElementById('tnls-admin-fix')) return;
+  var s = document.createElement('style');
+  s.id = 'tnls-admin-fix';
+  s.textContent =
+    'html body .dash-tab .tnls-tab-text{display:flex!important;flex-direction:column!important;align-items:flex-start!important;line-height:1.25!important;min-width:0}' +
+    'html body .dash-tab .tnls-hint{display:block!important;font-size:12px!important;font-weight:400!important;line-height:1.3!important;opacity:.7;margin-top:2px!important;white-space:normal!important;letter-spacing:0!important;text-transform:none!important}' +
+    'html body .dash-tab.tnls-has-hint{height:auto!important;min-height:50px!important;padding-top:6px!important;padding-bottom:6px!important;align-items:center!important}' +
+    'html body .ar-act{width:auto!important;padding:0 10px!important;gap:6px!important}' +
+    'html body .ar-act span{display:inline!important;position:static!important;width:auto!important;height:auto!important;clip:auto!important;overflow:visible!important;margin:0!important;white-space:nowrap}' +
+    'html body .ar-c-act{display:flex!important;flex-direction:row!important;flex-wrap:wrap;gap:6px;justify-content:flex-end;align-items:center}' +
+    'html body .ar-c-act .ar-act{flex:0 0 auto!important;height:32px!important}' +
+    'html body .tnls-style img{display:block;width:100%;aspect-ratio:16/9;height:auto;background:#0b0e13}';
+  document.head.appendChild(s);
+})();
+
 // Header logo: white-and-red version in dark mode, original navy-and-red in light mode.
 (function () {
   if (!document.querySelector('link[href*="css/tnls-"]')) return;
@@ -5,7 +23,8 @@
   if (!img) return;
   var light = img.dataset.lightSrc || img.src, dark = 'img/tnls-logo-dark.png';
   function set() {
-    var want = document.documentElement.getAttribute('data-theme') === 'light' ? light : dark;
+    var vintage = !!document.querySelector('link[href*="css/tnls-vintage"]');
+    var want = (!vintage && document.documentElement.getAttribute('data-theme') === 'light') ? light : dark;
     if (img.getAttribute('src') !== want) img.setAttribute('src', want);
   }
   set();
