@@ -675,6 +675,15 @@
     return true;
   }
 
+  // Admin top bar logo: white version on dark, original on light.
+  setInterval(function () {
+    var im = document.querySelector('.ar-brand img');
+    if (!im) return;
+    if (!im.dataset.orig) im.dataset.orig = im.getAttribute('src');
+    var want = document.documentElement.getAttribute('data-theme') === 'light' ? im.dataset.orig : 'img/tnls-logo-dark.png';
+    if (im.getAttribute('src') !== want) im.setAttribute('src', want);
+  }, 1000);
+
   var n = 0;
   (function go() {
     var a = navGap(), b = home(), c = footer();

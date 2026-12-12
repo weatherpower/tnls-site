@@ -142,3 +142,63 @@ html body .release-entry .entry-image img{aspect-ratio:16/9!important}
 html body #page-home #recentGrid{grid-template-columns:repeat(auto-fill,minmax(250px,1fr))!important}
 
 .tc-intro .tc-wip{display:block;width:fit-content;margin:30px auto 0!important;padding:8px 14px;border:1px solid var(--c-line);font-size:13px!important;line-height:1.5!important;color:var(--c-muted)!important}
+
+/* ===================== Admin panel, classic look ===================== */
+html body[data-page=admin]{
+  --bg-0:#161616;--bg-1:#1a1a1a;--panel:#1e1e1e;--panel-2:#262626;--line:#2e2e2e;--line-soft:#262626;
+  --text:#f2f2f2;--muted:#b5b5b5;--muted-2:#8c8c8c;--accent:#b3202a;--red:#c8303a;--cyan:#d8d8d8;
+  --radius:0px;--ar-r:0px;--sans:var(--c-font);--body:var(--c-font);--display:var(--c-font);
+  background:var(--bg-0)!important;font-family:var(--c-font)!important
+}
+html[data-theme=light] body[data-page=admin]{
+  --bg-0:#f5f5f3;--bg-1:#fff;--panel:#fff;--panel-2:#f0f0ee;--line:#dedede;--line-soft:#e8e8e6;
+  --text:#1d1d1d;--muted:#5d5d5d;--muted-2:#7a7a7a;--cyan:#333
+}
+html body[data-page=admin] #page-admin,html body[data-page=admin] #page-admin *{font-family:var(--c-font)!important;letter-spacing:normal}
+html body[data-page=admin] #page-admin svg,html body[data-page=admin] #page-admin svg *{font-family:inherit!important}
+/* top bar */
+html body[data-page=admin] #arTopbar{background:#161616!important;border-bottom:1px solid #2e2e2e!important;box-shadow:none!important}
+html[data-theme=light] body[data-page=admin] #arTopbar{background:#fff!important;border-bottom-color:#dedede!important}
+html body[data-page=admin] .ar-brand img{height:34px!important;width:auto!important}
+html body[data-page=admin] .ar-crumb{font-weight:500!important}
+/* sidebar */
+html body[data-page=admin] #arSidebar{background:var(--bg-0)!important;border-right:1px solid var(--line)!important;box-shadow:none!important}
+html body[data-page=admin] .dash-group{font-size:12px!important;font-weight:600!important;text-transform:none!important;letter-spacing:.3px!important;color:var(--muted-2)!important}
+html body[data-page=admin] .dash-tab{border-radius:0!important;background:none!important;color:var(--muted)!important;box-shadow:none!important;font-weight:500!important}
+html body[data-page=admin] .dash-tab:hover{color:var(--text)!important;background:var(--panel)!important}
+html body[data-page=admin] .dash-tab.active{color:var(--text)!important;background:var(--panel)!important;box-shadow:inset 3px 0 0 var(--accent)!important}
+html body[data-page=admin] .dash-tab.active::before,html body[data-page=admin] .dash-tab.active::after{display:none!important}
+html body[data-page=admin] .dash-tab svg{color:inherit!important;stroke:currentColor}
+/* panels, rows, stats */
+html body[data-page=admin] .ar-main .panel,html body[data-page=admin] .ar-main .card,html body[data-page=admin] .ar-main [class*=panel]:not(input):not(select),
+html body[data-page=admin] .ar-main [class*=-card]:not(input){border-radius:0!important;box-shadow:none!important}
+html body[data-page=admin] .ar-main h1,html body[data-page=admin] .ar-main h2,html body[data-page=admin] .ar-main h3{font-weight:600!important;text-transform:none!important;font-style:normal!important}
+html body[data-page=admin] .ar-main img{border-radius:0!important}
+/* buttons: pill outline like the public site, red only for the main action */
+html body[data-page=admin] #page-admin .btn,html body[data-page=admin] #page-admin .ar-top-btn,html body[data-page=admin] #page-admin .mini-btn,html body[data-page=admin] #page-admin .ar-act{
+  border-radius:999px!important;font-weight:500!important;text-transform:none!important;box-shadow:none!important}
+html body[data-page=admin] #page-admin .btn.secondary,html body[data-page=admin] #page-admin .ar-top-btn:not(.primary){background:none!important;border:1.5px solid var(--line)!important;color:var(--text)!important}
+html body[data-page=admin] #page-admin .btn.secondary:hover,html body[data-page=admin] #page-admin .ar-top-btn:not(.primary):hover{border-color:var(--text)!important}
+html body[data-page=admin] #page-admin .btn:not(.secondary):not(.ghost),html body[data-page=admin] #page-admin .ar-top-btn.primary{background:var(--accent)!important;border:1.5px solid var(--accent)!important;color:#fff!important}
+html body[data-page=admin] #page-admin .ar-icon-btn{border-radius:999px!important}
+/* status chips and compatibility badges: flat */
+html body[data-page=admin] #page-admin [class*=badge],html body[data-page=admin] #page-admin [class*=chip],html body[data-page=admin] #page-admin [class*=status]{border-radius:999px!important;box-shadow:none!important}
+/* fields */
+html body[data-page=admin] #page-admin input:not([type=checkbox]):not([type=radio]):not([type=range]),html body[data-page=admin] #page-admin select,html body[data-page=admin] #page-admin textarea{
+  border-radius:0!important;background:var(--bg-1)!important;border:1px solid var(--line)!important;color:var(--text)!important;box-shadow:none!important}
+html body[data-page=admin] #page-admin input:focus,html body[data-page=admin] #page-admin select:focus,html body[data-page=admin] #page-admin textarea:focus{border-color:var(--text)!important;outline:none!important}
+/* footer on admin: same plain footer as the rest of the site */
+html body[data-page=admin] footer{background:var(--bg-0)!important;border-top:1px solid var(--line)!important}
+html body[data-page=admin] footer .footer-grid{display:none!important}
+html body[data-page=admin] footer *{font-family:var(--c-font)!important}
+html body[data-page=admin] footer .footer-bottom{border:0!important;display:flex!important;justify-content:space-between!important;align-items:center;font-size:13px!important;padding:0 28px 26px!important}
+html body[data-page=admin] footer .footer-bottom span{color:var(--muted)!important}
+html body[data-page=admin]{--navy-2:#3a3a3a}
+html body[data-page=admin] #page-admin #arSidebar .dash-tab{border-radius:0!important}
+html body[data-page=admin] #page-admin #arSidebar .dash-tab.active{background:var(--panel)!important;color:var(--text)!important;box-shadow:inset 3px 0 0 var(--accent)!important}
+html body[data-page=admin] #page-admin #arSidebar .dash-tab:not(.active):hover{background:var(--panel)!important}
+html body[data-page=admin] #page-admin .ar-step,html body[data-page=admin] #page-admin .ar-avatar{background:var(--panel-2)!important;color:var(--text)!important;border:1px solid var(--line)!important}
+html body[data-page=admin] #page-admin .ar-pill.live{background:rgba(46,125,50,.18)!important;color:#8fd19e!important;border-color:rgba(46,125,50,.45)!important}
+html body[data-page=admin] #page-admin .ar-main section,html body[data-page=admin] #page-admin .ar-main .dash-section>div{border-radius:0!important}
+html body[data-page=admin] #arSidebar{scrollbar-width:thin;scrollbar-color:#3a3a3a transparent}
+html[data-theme=light] body[data-page=admin] #page-admin .ar-pill.live{color:#1b5e20!important;background:rgba(46,125,50,.12)!important}
