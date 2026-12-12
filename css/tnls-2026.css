@@ -26,7 +26,7 @@ html body button,html body input,html body select,html body textarea{font-family
 /* ---------- Header: white bar, logo in its real colors, navy rule ---------- */
 html body header{position:sticky;top:0;z-index:900;background:var(--panel)!important;border-bottom:3px solid var(--navy-ink)!important;box-shadow:none!important;backdrop-filter:none!important}
 html body header nav{min-height:62px}
-html body header .brand img{background:#fff;border-radius:3px;padding:3px 6px}
+html body header .brand img{background:none!important;border-radius:0!important;padding:0!important}
 html body .navbtn,html body .authbtn{font:500 15px var(--sans)!important;color:var(--text)!important;padding:8px 10px!important;letter-spacing:0!important;text-transform:none!important;border-radius:3px!important}
 html body .navbtn:hover{background:var(--panel-2)!important;color:var(--text)!important}
 html body .navbtn.active{color:var(--link)!important;box-shadow:inset 0 -2px 0 var(--link)!important;background:transparent!important;font-weight:600!important}
@@ -194,3 +194,20 @@ html body .release-entry,html body .card,html body .stat{animation:none!importan
 html body .filters .filter{font:500 14.5px var(--sans)!important;letter-spacing:0!important;text-transform:none!important;border-radius:4px!important;background:var(--panel)!important;border:1px solid var(--line)!important;color:var(--text)!important;box-shadow:none!important}
 html body .filters .filter:hover{border-color:var(--navy-ink)!important}
 html body .filters .filter.active{background:var(--navy-ink)!important;border-color:var(--navy-ink)!important;color:#fff!important}
+
+/* Menu button instead of the full menu until there is room for every link */
+@media (max-width:1080px){
+  html body header nav.wrap{display:grid!important;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px 10px;padding:8px 0;min-height:60px;flex-wrap:nowrap}
+  html body header .brand{grid-column:1;min-width:0}
+  html body header .brand img{height:32px!important}
+  html body .mobile-menu-toggle{display:flex!important;grid-column:2;grid-row:1;background:var(--panel-2)!important;border:1px solid var(--line)!important;border-radius:4px!important}
+  html body .mobile-menu-toggle span{background:var(--text)!important}
+  html body .nav-links{grid-column:1/-1;width:100%;display:none!important;flex-direction:column;align-items:stretch;gap:2px;margin-top:2px;padding:8px!important;border:1px solid var(--line)!important;border-radius:4px!important;background:var(--panel)!important;box-shadow:none!important;max-height:calc(100vh - 90px);overflow-y:auto}
+  html body .nav-links.mobile-open{display:flex!important}
+  html body .nav-links>.navbtn,html body .nav-links>.authbtn,html body .nav-links>.wp-link,html body .dropdown-nav>.navbtn{width:100%;min-height:42px;text-align:left;justify-content:flex-start;padding:10px 12px!important;margin:0!important}
+  html body .nav-links .navbtn.active{box-shadow:inset 3px 0 0 var(--link)!important}
+  html body .dropdown-nav{width:100%;display:block}
+  html body .dropdown-nav>.navbtn{justify-content:space-between}
+  html body .dropdown-menu{position:static!important;transform:none!important;width:100%;min-width:0;margin:4px 0;box-shadow:none!important}
+}
+html body header .brand .t{display:none!important}

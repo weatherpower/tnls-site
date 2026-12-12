@@ -1,3 +1,16 @@
+// Header logo: white-and-red version in dark mode, original navy-and-red in light mode.
+(function () {
+  var img = document.querySelector('header .brand img');
+  if (!img) return;
+  var light = img.dataset.lightSrc || img.src, dark = 'img/tnls-logo-dark.png';
+  function set() {
+    var want = document.documentElement.getAttribute('data-theme') === 'light' ? light : dark;
+    if (img.getAttribute('src') !== want) img.setAttribute('src', want);
+  }
+  set();
+  new MutationObserver(set).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+})();
+
 // TNLS 2026 additions: admin hints, thumbnail maker templates (standard + holiday).
 (function () {
   'use strict';
