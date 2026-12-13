@@ -50,3 +50,15 @@
 .horn-studio .hs-radio{white-space:nowrap}
 .horn-studio input[type=range]{width:100%;accent-color:#c8303a;padding:0!important;border:0!important;background:none!important}
 .horn-studio .hs-tones{white-space:nowrap}
+.horn-studio .hs-yt{border-top:1px solid var(--c-line);margin-top:14px;padding-top:14px}
+.horn-studio .hs-or{color:var(--c-text);font-weight:500;font-size:16px;margin-bottom:6px}
+.horn-studio .hs-ytrow{display:flex;gap:10px;flex-wrap:wrap}
+.horn-studio .hs-ytrow input{flex:1 1 260px;background:var(--c-bg);color:var(--c-text);border:1px solid var(--c-line);padding:8px 10px;font-size:15px;min-width:0}
+.horn-studio .hs-ytrow input:focus{border-color:var(--c-text);outline:none}
+.horn-studio .hs-ytframe{margin-top:12px}
+.horn-studio .hs-ytframe iframe{display:block;width:100%;max-width:640px;aspect-ratio:16/9;border:1px solid var(--c-line);background:#000}
+.horn-studio .hs-ytframe .hs-help{margin:6px 0 0}
+.horn-studio .hs-steps{margin:10px 0 0;padding-left:20px;font-size:14px;color:var(--c-muted)}
+.horn-studio .hs-steps li{margin:2px 0}
+.horn-studio .hs-recording{background:#b3202a!important;border-color:#b3202a!important;color:#fff!important}
+.horn-studio #hsYtNo{margin:10px 0 0}

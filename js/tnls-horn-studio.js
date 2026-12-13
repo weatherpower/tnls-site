@@ -333,6 +333,14 @@
 
       '<div class="panel hs-step" id="hsStep1"><h3>1. Load a recording</h3>',
       '<label class="hs-drop" id="hsDrop"><input type="file" id="hsFile" accept="audio/*,video/*"><b>Choose a video or audio file</b><span>or drop it here. MP4, MOV, MP3, WAV, M4A and most phone videos work.</span></label>',
+      '<div class="hs-yt" id="hsYt"><div class="hs-or">or record it from a YouTube video</div>',
+      '<p class="hs-help">Paste a link, find the horn, then record the sound straight from this tab. Only record videos you made, or ones the person who recorded them said you can use.</p>',
+      '<div class="hs-ytrow"><input id="hsYtUrl" type="url" placeholder="youtube.com/watch?v=... or youtu.be/..." autocomplete="off"><button class="btn" type="button" id="hsYtOpen">Open video</button></div>',
+      '<div class="hs-ytframe hs-off" id="hsYtFrame"></div>',
+      '<div class="hs-row hs-off" id="hsYtRec"><button class="btn primary" type="button" id="hsRecBtn">Record tab audio</button><span class="hs-status" id="hsRecStatus"></span></div>',
+      '<ol class="hs-steps hs-off" id="hsYtHow"><li>Click <b>Record tab audio</b>.</li><li>In the box that opens, pick <b>This tab</b> (or the tab the video is playing in) and leave <b>Also share tab audio</b> turned on.</li><li>Play the video through the horn, then click <b>Stop recording</b>.</li></ol>',
+      '<p class="hs-help hs-off" id="hsYtNo">Recording from a tab works in Chrome or Edge on a computer. On a phone, download the video first (your own uploads can be downloaded in YouTube Studio) and choose the file above.</p>',
+      '</div>',
       '<div class="hs-status" id="hsLoadStatus"></div></div>',
 
       '<div class="panel hs-step hs-off" id="hsStep2"><h3>2. Pick the horn</h3>',
@@ -388,6 +396,7 @@
     ['dragover', 'dragenter'].forEach(function (ev) { drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.add('hs-hover'); }); });
     ['dragleave', 'drop'].forEach(function (ev) { drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.remove('hs-hover'); }); });
     drop.addEventListener('drop', function (e) { var file = e.dataTransfer.files[0]; if (file) loadFile(file); });
+    bindYouTube();
     waveEvents($('hsWave'));
     window.addEventListener('resize', drawWave);
     $('hsPlaySel').addEventListener('click', function () { var r = selRange(); if (r) playRaw(r[0] - 0.4, r[1] + 0.4); });
@@ -409,6 +418,102 @@
     ['hsName', 'hsBy', 'hsUser', 'hsNum', 'hsVer', 'hsSrc', 'hsEra', 'hsRegion'].forEach(function (id) { $(id).addEventListener('input', function () { autoDesc(); updateCfg(); }); });
     $('hsDesc').addEventListener('input', function () { this.dataset.edited = '1'; updateCfg(); });
     $('hsZip').addEventListener('click', doZip);
+  }
+
+  /* ---- record from a YouTube video playing in a tab (tab audio capture, nothing downloaded) ---- */
+  var REC_MAX = 180;
+  function ytParse(s) {
+    s = (s || '').trim(); if (!s) return null;
+    if (!/^https?:\/\//i.test(s)) s = 'https://' + s;
+    var u; try { u = new URL(s); } catch (e) { return null; }
+    var host = u.hostname.replace(/^www\.|^m\./, ''), id = null;
+    if (host === 'youtu.be') id = u.pathname.slice(1).split('/')[0];
+    else if (/(^|\.)youtube(-nocookie)?\.com$/.test(host)) {
+      if (u.pathname === '/watch') id = u.searchParams.get('v');
+      else { var m = u.pathname.match(/^\/(shorts|embed|live|v)\/([^/?#]+)/); if (m) id = m[2]; }
+    }
+    if (!id || !/^[A-Za-z0-9_-]{11}$/.test(id)) return null;
+    var t = u.searchParams.get('t') || u.searchParams.get('start') || '', start = 0, mm;
+    if (/^\d+s?$/.test(t)) start = parseInt(t, 10);
+    else if ((mm = t.match(/^(?:(\d+)h)?(?:(\d+)m)?(?:(\d+)s)?$/))) start = (+(mm[1] || 0)) * 3600 + (+(mm[2] || 0)) * 60 + (+(mm[3] || 0));
+    return { id: id, start: start, url: 'https://youtu.be/' + id + (start ? '?t=' + start : '') };
+  }
+  function canTabRecord() {
+    var md = navigator.mediaDevices;
+    var phone = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Macintosh/.test(navigator.userAgent));
+    return !!(md && md.getDisplayMedia && window.MediaRecorder) && !phone;
+  }
+  var REC = { rec: null, stream: null, chunks: [], t0: 0, timer: 0, yt: null };
+  function bindYouTube() {
+    var ok = canTabRecord();
+    var open = function () {
+      var y = ytParse($('hsYtUrl').value);
+      if (!y) { status('hsRecStatus', ''); status('hsLoadStatus', 'That does not look like a YouTube link. Paste the whole link from the address bar or the Share button.', true); return; }
+      status('hsLoadStatus', ''); if (!REC.rec) status('hsRecStatus', '');
+      REC.yt = y;
+      var fr = $('hsYtFrame');
+      fr.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + y.id + '?rel=0&playsinline=1' + (y.start ? '&start=' + y.start : '') +
+        '" title="YouTube video" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>' +
+        '<p class="hs-help">Video won\'t play here? <a href="' + y.url + '" target="_blank" rel="noopener">Open it on YouTube</a> and pick that tab when you record.</p>';
+      setOn('hsYtFrame', true);
+      setOn('hsYtRec', ok); setOn('hsYtHow', ok); setOn('hsYtNo', !ok);
+      var src = $('hsSrc'); if (src && !src.value) { src.value = y.url; autoDesc(); updateCfg(); }
+    };
+    $('hsYtOpen').addEventListener('click', open);
+    $('hsYtUrl').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); open(); } });
+    $('hsRecBtn').addEventListener('click', function () { if (REC.rec) stopRec(); else startRec(); });
+  }
+  async function startRec() {
+    status('hsRecStatus', '');
+    var stream;
+    try {
+      stream = await navigator.mediaDevices.getDisplayMedia({
+        video: true,
+        audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false },
+        preferCurrentTab: true, selfBrowserSurface: 'include', surfaceSwitching: 'include', systemAudio: 'include'
+      });
+    } catch (e) { status('hsRecStatus', 'Recording was cancelled.', true); return; }
+    var at = stream.getAudioTracks();
+    if (!at.length) {
+      stream.getTracks().forEach(function (t) { t.stop(); });
+      status('hsRecStatus', 'No sound was shared. Try again, pick a tab, and leave "Also share tab audio" turned on.', true); return;
+    }
+    stream.getVideoTracks().forEach(function (t) { t.enabled = false; });
+    var astream = new MediaStream(at);
+    var mime = ['audio/webm;codecs=opus', 'audio/webm', 'audio/ogg;codecs=opus', 'audio/mp4'].filter(function (m) { return MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(m); })[0];
+    var rec;
+    try { rec = mime ? new MediaRecorder(astream, { mimeType: mime, audioBitsPerSecond: 256000 }) : new MediaRecorder(astream); }
+    catch (e) { stream.getTracks().forEach(function (t) { t.stop(); }); status('hsRecStatus', 'Your browser could not record that tab.', true); return; }
+    REC.rec = rec; REC.stream = stream; REC.chunks = []; REC.t0 = Date.now();
+    rec.ondataavailable = function (e) { if (e.data && e.data.size) REC.chunks.push(e.data); };
+    rec.onstop = finishRec;
+    at[0].addEventListener('ended', function () { if (REC.rec) stopRec(); });
+    rec.start(500);
+    $('hsRecBtn').textContent = 'Stop recording';
+    $('hsRecBtn').classList.add('hs-recording');
+    REC.timer = setInterval(function () {
+      var s = (Date.now() - REC.t0) / 1000;
+      status('hsRecStatus', 'Recording ' + fmtT(s) + ' - play the horn now.');
+      if (s >= REC_MAX) stopRec();
+    }, 250);
+  }
+  function stopRec() {
+    clearInterval(REC.timer);
+    var r = REC.rec; REC.rec = null;
+    if (r && r.state !== 'inactive') r.stop();
+    if (REC.stream) REC.stream.getTracks().forEach(function (t) { t.stop(); });
+    REC.stream = null;
+    $('hsRecBtn').textContent = 'Record tab audio';
+    $('hsRecBtn').classList.remove('hs-recording');
+  }
+  async function finishRec() {
+    var blob = new Blob(REC.chunks, { type: (REC.chunks[0] && REC.chunks[0].type) || 'audio/webm' });
+    REC.chunks = [];
+    if (blob.size < 2000) { status('hsRecStatus', 'Nothing was recorded. Make sure the video is playing with sound.', true); return; }
+    status('hsRecStatus', 'Recorded ' + fmtT((Date.now() - REC.t0) / 1000) + '.');
+    var name = REC.yt ? 'YouTube ' + REC.yt.id : 'tab recording';
+    try { await loadArrayBuffer(await blob.arrayBuffer(), name, null); }
+    catch (e) { status('hsLoadStatus', 'Could not read that recording. Try recording again.', true); }
   }
 
   async function loadFile(file) {
