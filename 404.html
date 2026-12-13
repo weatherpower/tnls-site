@@ -2,42 +2,111 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#08152f">
-<title>Wrong Track — TNLS</title>
+<meta name="theme-color" content="#161616">
+<title>Page not found - TNLS</title>
+<script>!function(){try{"light"===localStorage.getItem("tnls_theme")&&document.documentElement.setAttribute("data-theme","light")}catch(t){}}()</script>
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-:root{--bg:#05070c;--panel:#0d1320;--line:rgba(148,175,255,.16);--cyan:#35d0ff;--red:#ff3f5e;--text:#eef3fc;--muted:#93a1c2;--display:'Barlow Condensed',sans-serif;--body:'Barlow',sans-serif}
-body{min-height:100vh;display:grid;place-items:center;padding:24px;font-family:var(--body);color:var(--text);background:radial-gradient(850px 500px at 20% 0%,rgba(53,208,255,.12),transparent 60%),radial-gradient(850px 500px at 90% 100%,rgba(255,63,94,.10),transparent 60%),linear-gradient(180deg,#05070c,#020407)}
-.card{width:min(720px,96vw);padding:38px;border:1px solid var(--line);border-radius:24px;background:linear-gradient(165deg,rgba(18,25,40,.95),rgba(8,11,18,.98));box-shadow:0 30px 90px rgba(0,0,0,.55);text-align:center}
-.code{font:900 clamp(70px,14vw,140px)/.8 var(--display);letter-spacing:-.04em;background:linear-gradient(180deg,#fff,#7897c9);-webkit-background-clip:text;background-clip:text;color:transparent;opacity:.95}
-.eyebrow{margin-top:26px;color:var(--cyan);font:800 13px var(--display);letter-spacing:.25em;text-transform:uppercase}
-h1{margin-top:8px;font:900 clamp(34px,6vw,56px)/1 var(--display)}
-p{max-width:540px;margin:14px auto 0;color:var(--muted);font-size:15px;line-height:1.65}
-.path{margin:20px auto 0;padding:11px 14px;border:1px solid rgba(255,255,255,.08);border-radius:11px;background:rgba(0,0,0,.2);color:#b7c4dc;font:600 12px var(--body);overflow-wrap:anywhere}
-.track{position:relative;height:70px;margin:22px 0 5px;overflow:hidden}.track:before,.track:after{content:'';position:absolute;left:5%;right:5%;height:4px;border-radius:99px;background:#68758d;transform:rotate(-4deg)}.track:before{top:27px}.track:after{top:45px}.ties{position:absolute;left:8%;right:8%;top:18px;height:44px;background:repeating-linear-gradient(94deg,transparent 0 25px,#363d49 25px 32px,transparent 32px 58px);transform:rotate(-4deg);opacity:.9}
-.actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:24px}.btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 20px;border-radius:11px;border:1px solid rgba(53,208,255,.34);background:linear-gradient(180deg,rgba(53,208,255,.16),rgba(53,208,255,.05));color:#eaf9ff;text-decoration:none;font:800 14px var(--display);letter-spacing:.07em;text-transform:uppercase}.btn.red{border-color:rgba(255,63,94,.36);background:linear-gradient(180deg,rgba(255,63,94,.2),rgba(255,63,94,.06));color:#ffe1e6}.btn.gray{border-color:var(--line);background:rgba(255,255,255,.03);color:#c5d0e5}
-@media(max-width:520px){.card{padding:30px 18px}.actions{display:grid}.btn{width:100%}}
+:root{--c-bg:#161616;--c-bg-2:#1e1e1e;--c-text:#f2f2f2;--c-muted:#b5b5b5;--c-line:#2e2e2e;--c-font:Jost,"Century Gothic","Segoe UI",Arial,sans-serif}
+html[data-theme=light]{--c-bg:#f5f5f3;--c-bg-2:#fff;--c-text:#1d1d1d;--c-muted:#5d5d5d;--c-line:#dedede}
+body{min-height:100vh;display:flex;flex-direction:column;background:var(--c-bg);color:var(--c-text);font:16px/1.6 var(--c-font)}
+a{color:inherit;text-decoration:none}
+
+header{background:#161616;position:relative;min-height:124px;padding:22px 36px 0;display:flex;align-items:flex-start}
+header .brand{position:absolute;left:50%;top:18px;transform:translateX(-50%)}
+header .brand img{height:80px;display:block;filter:drop-shadow(0 2px 6px rgba(0,0,0,.6))}
+header nav{display:flex;width:100%;align-items:center}
+header nav .gap{flex:1 0 260px}
+header nav a{font:500 15px/1 var(--c-font);letter-spacing:.5px;color:#fff;padding:10px 9px}
+header nav a:hover{opacity:.75}
+
+main{flex:1;max-width:760px;width:100%;margin:0 auto;padding:70px 24px 80px;text-align:center}
+.code{font:300 120px/1 var(--c-font);color:var(--c-text);margin-bottom:6px}
+h1{font:600 34px/1.2 var(--c-font);margin:0 0 14px}
+p{color:var(--c-muted);margin:0 0 10px}
+.path{color:var(--c-muted);font-size:14px;margin:0 0 30px;word-break:break-all}
+.path b{color:var(--c-text);font-weight:500}
+.pill{display:inline-block;font:500 16px var(--c-font);letter-spacing:.5px;color:var(--c-text);border:2px solid var(--c-text);border-radius:999px;padding:12px 30px}
+.pill:hover{background:var(--c-text);color:var(--c-bg)}
+.more{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 22px;margin-top:26px}
+.more a{font:500 15px var(--c-font)}
+.more a:hover{opacity:.7}
+
+footer{border-top:1px solid var(--c-line)}
+.foot-links{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 22px;padding:46px 20px 14px}
+.foot-links a{font:500 15px var(--c-font)}
+.foot-links a:hover{opacity:.7}
+.foot-name{text-align:center;font:600 15px var(--c-font);padding:12px 0 28px}
+.foot-bottom{display:flex;justify-content:space-between;align-items:center;padding:0 28px 26px;font-size:13px;color:var(--c-muted)}
+
+@media (max-width:760px){
+  header{min-height:0;padding:16px 16px 10px;flex-direction:column;align-items:center}
+  header .brand{position:static;transform:none;margin-bottom:8px}
+  header .brand img{height:60px}
+  header nav{justify-content:center;flex-wrap:wrap}
+  header nav .gap{display:none}
+  main{padding:44px 20px 60px}
+  .code{font-size:90px}
+  h1{font-size:28px}
+  .foot-bottom{flex-direction:column;gap:8px}
+}
 </style>
 </head>
 <body>
-<main class="card">
+<header>
+  <a class="brand" href="/" aria-label="TNLS home"><img id="logo" src="/img/tnls-logo-dark.png" alt="TNLS logo"></a>
+  <nav aria-label="Main">
+    <a href="/">Home</a>
+    <a href="/#freeware">Trainz freeware</a>
+    <a href="/#run8">Run 8</a>
+    <span class="gap"></span>
+    <a href="/#horn-studio">Horn Studio</a>
+    <a href="/#route-map">Route Explorer</a>
+    <a href="https://discord.gg/kGBF29fuF5" target="_blank" rel="noopener">Discord</a>
+  </nav>
+</header>
+
+<main>
   <div class="code">404</div>
-  <div class="track" aria-hidden="true"><div class="ties"></div></div>
-  <div class="eyebrow">Wrong Track</div>
-  <h1>This page left the rails.</h1>
-  <p>The page you tried to open is missing, moved, or no longer available. Pick a route below and we’ll get you back into TNLS.</p>
+  <h1>Page not found</h1>
+  <p>This page is missing, was moved, or is no longer available.</p>
   <div class="path" id="requestedPath"></div>
-  <div class="actions">
-    <a class="btn" href="./">Return Home</a>
-    <a class="btn red" href="./#freeware">Browse Freeware</a>
-    <a class="btn gray" href="./#run8">Browse Run 8</a>
+  <a class="pill" href="/">Back to the homepage</a>
+  <div class="more">
+    <a href="/#freeware">Browse Trainz freeware</a>
+    <a href="/#run8">Browse Run 8</a>
+    <a href="/#horns">Horns</a>
   </div>
 </main>
-<script>document.getElementById('requestedPath').textContent='Requested: '+location.pathname+location.search;</script>
+
+<footer>
+  <nav class="foot-links" aria-label="Site links">
+    <a href="/">Home</a>
+    <a href="/#freeware">Browse Trainz Freeware</a>
+    <a href="/#run8">Browse Run 8</a>
+    <a href="/#route-map">Route Explorer</a>
+    <a href="https://weatherpower.app" target="_blank" rel="noopener">WeatherPower</a>
+    <a href="https://discord.gg/kGBF29fuF5" target="_blank" rel="noopener">Discord</a>
+    <a href="/#gallery">Screenshot Gallery</a>
+    <a href="/#about">About TNLS</a>
+  </nav>
+  <div class="foot-name">Texas Northeastern Locomotive Shops</div>
+  <div class="foot-bottom"><span>&copy; <span id="year"></span> Texas Northeastern Locomotive Shops.</span><span>TNLS &middot; Trainz &amp; Run 8</span></div>
+</footer>
+<script>
+document.getElementById('requestedPath').innerHTML='You asked for <b></b>';
+document.querySelector('#requestedPath b').textContent=location.pathname+location.search;
+document.getElementById('year').textContent=new Date().getFullYear();
+// snowy logo through New Year's Day, same as the homepage
+if(new Date()<new Date(2027,0,2)||/[?&]xmas=1(&|$)/.test(location.search))document.getElementById('logo').src='/img/tnls-logo-xmas.png';
+</script>
 </body>
 </html>
