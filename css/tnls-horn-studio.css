@@ -62,3 +62,11 @@
 .horn-studio .hs-steps li{margin:2px 0}
 .horn-studio .hs-recording{background:#b3202a!important;border-color:#b3202a!important;color:#fff!important}
 .horn-studio #hsYtNo{margin:10px 0 0}
+.horn-studio .hs-sub{color:var(--c-text);font-weight:500;font-size:15px;margin:16px 0 4px}
+.horn-studio .hs-imp{margin-top:6px}
+.horn-studio .hs-imp .hs-row{margin-top:8px}
+.horn-studio .hs-start{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--c-muted)}
+.horn-studio .hs-start input{width:90px;background:var(--c-bg);color:var(--c-text);border:1px solid var(--c-line);padding:6px 8px;font-size:15px}
+.horn-studio .hs-start input:focus{border-color:var(--c-text);outline:none}
+.horn-studio #hsYtPlayer iframe{display:block;width:100%;max-width:640px;aspect-ratio:16/9;border:1px solid var(--c-line);background:#000}
+.horn-studio #hsImpBtn[disabled]{opacity:.6;cursor:wait}

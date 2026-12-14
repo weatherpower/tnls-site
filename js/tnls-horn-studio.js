@@ -333,13 +333,19 @@
 
       '<div class="panel hs-step" id="hsStep1"><h3>1. Load a recording</h3>',
       '<label class="hs-drop" id="hsDrop"><input type="file" id="hsFile" accept="audio/*,video/*"><b>Choose a video or audio file</b><span>or drop it here. MP4, MOV, MP3, WAV, M4A and most phone videos work.</span></label>',
-      '<div class="hs-yt" id="hsYt"><div class="hs-or">or record it from a YouTube video</div>',
-      '<p class="hs-help">Paste a link, find the horn, then record the sound straight from this tab. Only record videos you made, or ones the person who recorded them said you can use.</p>',
+      '<div class="hs-yt" id="hsYt"><div class="hs-or">or get it from a YouTube video</div>',
+      '<p class="hs-help">Paste a link and find the horn. Only use videos you made, or ones the person who recorded them said you can use.</p>',
       '<div class="hs-ytrow"><input id="hsYtUrl" type="url" placeholder="youtube.com/watch?v=... or youtu.be/..." autocomplete="off"><button class="btn" type="button" id="hsYtOpen">Open video</button></div>',
       '<div class="hs-ytframe hs-off" id="hsYtFrame"></div>',
+      '<div class="hs-imp hs-off" id="hsImp"><div class="hs-sub">Import the audio</div>',
+      '<p class="hs-help">Pulls up to 3 minutes of sound from the start time you pick. Signed-in TNLS members get 3 imports a day.</p>',
+      '<div class="hs-row"><label class="hs-start">Start at <input id="hsImpStart" value="0:00" inputmode="numeric" autocomplete="off"></label>',
+      '<button class="btn hs-mini" type="button" id="hsImpNow">Use the video\'s current time</button></div>',
+      '<div class="hs-row"><button class="btn primary" type="button" id="hsImpBtn">Import 3 minutes</button><span class="hs-status" id="hsImpStatus"></span></div></div>',
+      '<div class="hs-sub hs-off" id="hsRecHead">Or record it from this tab</div>',
       '<div class="hs-row hs-off" id="hsYtRec"><button class="btn primary" type="button" id="hsRecBtn">Record tab audio</button><span class="hs-status" id="hsRecStatus"></span></div>',
       '<ol class="hs-steps hs-off" id="hsYtHow"><li>Click <b>Record tab audio</b>.</li><li>In the box that opens, pick <b>This tab</b> (or the tab the video is playing in) and leave <b>Also share tab audio</b> turned on.</li><li>Play the video through the horn, then click <b>Stop recording</b>.</li></ol>',
-      '<p class="hs-help hs-off" id="hsYtNo">Recording from a tab works in Chrome or Edge on a computer. On a phone, download the video first (your own uploads can be downloaded in YouTube Studio) and choose the file above.</p>',
+      '<p class="hs-help hs-off" id="hsYtNo">Recording from a tab works in Chrome or Edge on a computer. On a phone, use Import above.</p>',
       '</div>',
       '<div class="hs-status" id="hsLoadStatus"></div></div>',
 
@@ -452,16 +458,25 @@
       status('hsLoadStatus', ''); if (!REC.rec) status('hsRecStatus', '');
       REC.yt = y;
       var fr = $('hsYtFrame');
-      fr.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + y.id + '?rel=0&playsinline=1' + (y.start ? '&start=' + y.start : '') +
-        '" title="YouTube video" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>' +
-        '<p class="hs-help">Video won\'t play here? <a href="' + y.url + '" target="_blank" rel="noopener">Open it on YouTube</a> and pick that tab when you record.</p>';
+      fr.innerHTML = '<div id="hsYtPlayer"><iframe src="https://www.youtube-nocookie.com/embed/' + y.id + '?rel=0&playsinline=1&enablejsapi=1&origin=' + encodeURIComponent(location.origin) + (y.start ? '&start=' + y.start : '') +
+        '" title="YouTube video" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>' +
+        '<p class="hs-help">Video won\'t play here? <a href="' + y.url + '" target="_blank" rel="noopener">Open it on YouTube</a> and find the time there.</p>';
       setOn('hsYtFrame', true);
-      setOn('hsYtRec', ok); setOn('hsYtHow', ok); setOn('hsYtNo', !ok);
+      setOn('hsImp', true); $('hsImpStart').value = fmtClock(y.start || 0); hookPlayer();
+      setOn('hsRecHead', ok); setOn('hsYtRec', ok); setOn('hsYtHow', ok); setOn('hsYtNo', !ok);
+      impQuota();
       var src = $('hsSrc'); if (src && !src.value) { src.value = y.url; autoDesc(); updateCfg(); }
     };
     $('hsYtOpen').addEventListener('click', open);
     $('hsYtUrl').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); open(); } });
     $('hsRecBtn').addEventListener('click', function () { if (REC.rec) stopRec(); else startRec(); });
+    $('hsImpBtn').addEventListener('click', doImport);
+    $('hsImpNow').addEventListener('click', function () {
+      var t = YTP.player && YTP.player.getCurrentTime ? YTP.player.getCurrentTime() : 0;
+      if (t > 0) $('hsImpStart').value = fmtClock(Math.max(0, Math.floor(t) - 5));
+      else status('hsImpStatus', 'Play the video to the horn first, then click this.');
+    });
+    try { firebase.auth().onAuthStateChanged(function () { if (REC.yt) impQuota(); }); } catch (e) {}
   }
   async function startRec() {
     status('hsRecStatus', '');
@@ -514,6 +529,56 @@
     var name = REC.yt ? 'YouTube ' + REC.yt.id : 'tab recording';
     try { await loadArrayBuffer(await blob.arrayBuffer(), name, null); }
     catch (e) { status('hsLoadStatus', 'Could not read that recording. Try recording again.', true); }
+  }
+
+  /* ---- import from YouTube through the TNLS importer (signed-in members, 3 a day) ---- */
+  var YT_API = window.HS_YT_API || 'https://40-160-93-213.sslip.io';
+  var YTP = { player: null, api: null };
+  function fmtClock(s) { s = Math.max(0, Math.floor(s)); var h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60; return (h ? h + ':' + (m < 10 ? '0' : '') : '') + m + ':' + (x < 10 ? '0' : '') + x; }
+  function parseClock(v) { var p = String(v || '').trim().split(':').map(function (n) { return parseInt(n, 10) || 0; }); var t = 0; p.forEach(function (n) { t = t * 60 + n; }); return t; }
+  function hookPlayer() {
+    YTP.player = null;
+    var make = function () { try { YTP.player = new YT.Player($('hsYtPlayer').querySelector('iframe')); } catch (e) {} };
+    if (window.YT && YT.Player) return make();
+    if (!YTP.api) {
+      YTP.api = [];
+      var prev = window.onYouTubeIframeAPIReady;
+      window.onYouTubeIframeAPIReady = function () { if (prev) try { prev(); } catch (e) {} ; YTP.api.forEach(function (f) { f(); }); YTP.api = []; };
+      var sc = document.createElement('script'); sc.src = 'https://www.youtube.com/iframe_api'; document.head.appendChild(sc);
+    }
+    YTP.api.push(make);
+  }
+  function fbUser() { try { return firebase.auth().currentUser; } catch (e) { return null; } }
+  function signInPrompt() { try { if (typeof openAuth === 'function') return openAuth(); } catch (e) {} location.hash = 'join'; }
+  async function impQuota() {
+    var u = fbUser(), b = $('hsImpBtn');
+    if (!u) { b.textContent = 'Sign in to import'; status('hsImpStatus', 'YouTube import is for signed-in TNLS members.'); return; }
+    b.textContent = 'Import 3 minutes';
+    if (!u.emailVerified) { status('hsImpStatus', 'Verify your email on your TNLS account to use YouTube import.', true); return; }
+    try {
+      var r = await fetch(YT_API + '/quota', { headers: { Authorization: 'Bearer ' + await u.getIdToken() } });
+      var j = await r.json();
+      if (r.ok) status('hsImpStatus', j.admin ? 'No daily limit on your account.' : j.left + ' of ' + j.limit + ' imports left today.', j.left === 0 && !j.admin);
+      else status('hsImpStatus', j.error || '', true);
+    } catch (e) { status('hsImpStatus', 'The importer is offline right now. You can still record from the tab.', true); }
+  }
+  async function doImport() {
+    var u = fbUser();
+    if (!u) return signInPrompt();
+    if (!REC.yt) return;
+    var b = $('hsImpBtn'); if (b.disabled) return;
+    var start = parseClock($('hsImpStart').value);
+    b.disabled = true; status('hsImpStatus', 'Importing from ' + fmtClock(start) + ' ... this can take up to a minute.');
+    try {
+      var r = await fetch(YT_API + '/import', { method: 'POST', headers: { Authorization: 'Bearer ' + await u.getIdToken(), 'Content-Type': 'application/json' },
+        body: JSON.stringify({ url: REC.yt.url, start: start }) });
+      if (!r.ok) { var j = {}; try { j = await r.json(); } catch (e) {} status('hsImpStatus', j.error || 'Import failed. Try again.', true); return; }
+      var left = r.headers.get('X-Uses-Left'), title = decodeURIComponent(r.headers.get('X-Title') || '') || ('YouTube ' + REC.yt.id);
+      var buf = await r.arrayBuffer();
+      status('hsImpStatus', 'Imported.' + (left !== null && +left < 50 ? ' ' + left + ' left today.' : ''));
+      await loadArrayBuffer(buf, title + ' (from ' + fmtClock(start) + ')', null);
+    } catch (e) { status('hsImpStatus', 'Could not reach the importer. Try again, or record from the tab.', true); }
+    finally { b.disabled = false; }
   }
 
   async function loadFile(file) {
