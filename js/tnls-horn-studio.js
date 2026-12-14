@@ -554,7 +554,6 @@
     var u = fbUser(), b = $('hsImpBtn');
     if (!u) { b.textContent = 'Sign in to import'; status('hsImpStatus', 'YouTube import is for signed-in TNLS members.'); return; }
     b.textContent = 'Import 3 minutes';
-    if (!u.emailVerified) { status('hsImpStatus', 'Verify your email on your TNLS account to use YouTube import.', true); return; }
     try {
       var r = await fetch(YT_API + '/quota', { headers: { Authorization: 'Bearer ' + await u.getIdToken() } });
       var j = await r.json();
